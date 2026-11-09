@@ -14,7 +14,175 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      clientes: {
+        Row: {
+          activo: boolean
+          codigo_acceso: string | null
+          created_at: string
+          hora_apertura: string | null
+          hora_recogida: string | null
+          id: string
+          nombre: string
+          notas: string | null
+          orden: number
+          papel: boolean
+          tiene_llaves: boolean
+          user_id: string
+          zona: string
+        }
+        Insert: {
+          activo?: boolean
+          codigo_acceso?: string | null
+          created_at?: string
+          hora_apertura?: string | null
+          hora_recogida?: string | null
+          id?: string
+          nombre: string
+          notas?: string | null
+          orden?: number
+          papel?: boolean
+          tiene_llaves?: boolean
+          user_id?: string
+          zona?: string
+        }
+        Update: {
+          activo?: boolean
+          codigo_acceso?: string | null
+          created_at?: string
+          hora_apertura?: string | null
+          hora_recogida?: string | null
+          id?: string
+          nombre?: string
+          notas?: string | null
+          orden?: number
+          papel?: boolean
+          tiene_llaves?: boolean
+          user_id?: string
+          zona?: string
+        }
+        Relationships: []
+      }
+      fotos: {
+        Row: {
+          fecha_hora: string
+          id: string
+          reparto_id: string
+          tipo: string
+          url: string
+          user_id: string
+        }
+        Insert: {
+          fecha_hora?: string
+          id?: string
+          reparto_id: string
+          tipo: string
+          url: string
+          user_id?: string
+        }
+        Update: {
+          fecha_hora?: string
+          id?: string
+          reparto_id?: string
+          tipo?: string
+          url?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fotos_reparto_id_fkey"
+            columns: ["reparto_id"]
+            isOneToOne: false
+            referencedRelation: "repartos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jornadas: {
+        Row: {
+          chofer: string | null
+          fecha: string
+          hora_llegada: string | null
+          hora_salida: string | null
+          id: string
+          matricula: string | null
+          user_id: string
+        }
+        Insert: {
+          chofer?: string | null
+          fecha: string
+          hora_llegada?: string | null
+          hora_salida?: string | null
+          id?: string
+          matricula?: string | null
+          user_id?: string
+        }
+        Update: {
+          chofer?: string | null
+          fecha?: string
+          hora_llegada?: string | null
+          hora_salida?: string | null
+          id?: string
+          matricula?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      repartos: {
+        Row: {
+          cliente_id: string
+          entran_carros: number
+          entran_sacas: number
+          fecha: string
+          hecho: boolean
+          id: string
+          observaciones: string | null
+          papel: boolean
+          recogida: boolean
+          salen_carros: number
+          salen_sacas: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          cliente_id: string
+          entran_carros?: number
+          entran_sacas?: number
+          fecha: string
+          hecho?: boolean
+          id?: string
+          observaciones?: string | null
+          papel?: boolean
+          recogida?: boolean
+          salen_carros?: number
+          salen_sacas?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          cliente_id?: string
+          entran_carros?: number
+          entran_sacas?: number
+          fecha?: string
+          hecho?: boolean
+          id?: string
+          observaciones?: string | null
+          papel?: boolean
+          recogida?: boolean
+          salen_carros?: number
+          salen_sacas?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "repartos_cliente_id_fkey"
+            columns: ["cliente_id"]
+            isOneToOne: false
+            referencedRelation: "clientes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
