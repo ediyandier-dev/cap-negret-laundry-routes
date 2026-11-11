@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginDestination } from '@/lib/driver-access';
+import { emailDeCodigo } from '@/lib/codigo';
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -29,13 +30,16 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [conCodigo, setConCodigo] = useState(true);
+  const [codigo, setCodigo] = useState("");
+  const usaCodigo = modo === "entrar" && apartado === "chofer" && conCodigo;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setLoading(true);
     try {
       if (modo === "entrar") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await supabase.auth.signInWithPassword(usaCodigo ? { email: emailDeCodigo(codigo), password: codigo.trim().toUpperCase() } : { email, password });
         if (error) throw error;
         navigate({ to: loginDestination(apartado), replace: true });
       } else {
@@ -49,7 +53,7 @@ function AuthPage() {
         setModo("entrar");
       }
     } catch (err) {
-      toast.error((err as Error).message === "Invalid login credentials" ? "Email o contraseña incorrectos" : (err as Error).message);
+      toast.error((err as Error).message === "Invalid login credentials" ? (usaCodigo ? "Código incorrecto" : "Email o contraseña incorrectos") : (err as Error).message);
     } finally {
       setLoading(false);
     }
@@ -64,6 +68,7 @@ function AuthPage() {
         <div className="mt-4 grid w-full grid-cols-2 gap-2"><Button type="button" variant={apartado === "chofer" ? "default" : "header"} className="h-12" onClick={() => setApartado("chofer")}>Chófer</Button><Button type="button" variant={apartado === "admin" ? "default" : "header"} className="h-12" onClick={() => setApartado("admin")}>Administrador</Button></div>
       </div>
       <form onSubmit={submit} className="mx-auto mt-8 w-full max-w-sm space-y-4 rounded-2xl bg-card p-5 text-card-foreground">
+        {usaCodigo ? <div className="space-y-2"><Label htmlFor="codigo" className="text-base">Código personal</Label><Input id="codigo" required autoComplete="one-time-code" autoCapitalize="characters" value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase())} className="h-14 text-center font-mono text-2xl tracking-widest" /></div> : <>
         <div className="space-y-2">
           <Label htmlFor="email" className="text-base">Email</Label>
           <Input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="h-14 text-lg" />
@@ -71,10 +76,11 @@ function AuthPage() {
         <div className="space-y-2">
           <Label htmlFor="pw" className="text-base">Contraseña</Label>
           <Input id="pw" type="password" required minLength={6} autoComplete={modo === "entrar" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} className="h-14 text-lg" />
-        </div>
+        </div></>}
         <Button type="submit" size="xl" className="w-full" disabled={loading}>
           {loading ? "Un momento…" : modo === "entrar" ? "Entrar" : "Crear cuenta"}
         </Button>
+        {modo === "entrar" && apartado === "chofer" && <Button variant="link" type="button" className="w-full py-2 font-bold" onClick={() => setConCodigo(!conCodigo)}>{conCodigo ? "Entrar con email y contraseña" : "Entrar con código"}</Button>}
         <Button variant="link" type="button" className="w-full py-2 font-bold" onClick={() => setModo(modo === "entrar" ? "registro" : "entrar")}>
           {modo === "entrar" ? "¿No tienes cuenta? Regístrate" : "Ya tengo cuenta"}
         </Button>
