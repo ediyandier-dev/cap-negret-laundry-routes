@@ -17,7 +17,7 @@ export function parseRutaPdfItems(items: PdfItem[]): FilaRuta[] {
     lines.set(k, [...(lines.get(k) ?? []), it]);
   }
   const sorted = [...lines.values()].map((l) => l.sort((a, b) => a.x - b.x))
-    .sort((a, b) => a[0].page - b[0].page || b[0].y - a[0].y);
+    .sort((a, b) => a[0]!.page - b[0]!.page || b[0]!.y - a[0]!.y);
   let header: { key: Key; x: number }[] | null = null;
   const rows: FilaRuta[] = [];
   for (const line of sorted) {
@@ -29,7 +29,7 @@ export function parseRutaPdfItems(items: PdfItem[]): FilaRuta[] {
     if (!header) continue;
     const cells: Partial<Record<Key, string>> = {};
     for (const it of line) {
-      const col = header.reduce((best, h) => (h.x <= it.x + 2 && h.x > best.x ? h : best), { key: header[0].key, x: -Infinity });
+      const col = header.reduce((best, h) => (h.x <= it.x + 2 && h.x > best.x ? h : best), { key: header[0]!.key, x: -Infinity });
       cells[col.key] = `${cells[col.key] ? cells[col.key] + ' ' : ''}${it.str.trim()}`;
     }
     const zona = cells.zona ?? '';
