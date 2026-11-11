@@ -14,6 +14,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Accede a tu ruta de reparto." },
       { property: "og:title", content: "Entrar · Cap Negret Reparto" },
       { property: "og:description", content: "Accede a tu ruta de reparto." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,

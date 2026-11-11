@@ -9,8 +9,8 @@ import { horaCorta, totales } from "@/lib/ruta";
 import { exportarInforme } from "@/lib/informe";
 
 export const Route = createFileRoute("/_authenticated/historial")({ head: () => ({ meta: [
-  { title: "Historial · Reparto Lavandería" }, { name: "description", content: "Consulta repartos anteriores y descarga informes en PDF." },
-  { property: "og:title", content: "Historial · Reparto Lavandería" }, { property: "og:description", content: "Consulta repartos anteriores y descarga informes en PDF." },
+  { title: "Historial · Cap Negret Reparto" }, { name: "description", content: "Consulta repartos anteriores y descarga informes en PDF." },
+  { property: "og:title", content: "Historial · Cap Negret Reparto" }, { property: "og:description", content: "Consulta repartos anteriores y descarga informes en PDF." },
   { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
 ] }), component: HistorialPage });
 
