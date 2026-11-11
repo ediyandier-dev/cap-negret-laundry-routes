@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useServerFn } from '@tanstack/react-start';
 import { Camera, Paperclip, LoaderCircle, Trash2, Save } from 'lucide-react';
 import { Button } from './ui/button';
@@ -17,6 +17,8 @@ function dataUrl(file: File): Promise<string> {
 }
 export function ClientImportDialog({ close, onSave, registered }: { close: () => void; onSave: (rows: Cliente[]) => void; registered: Cliente[] }) {
   const extract = useServerFn(extractClients);
+  const cameraInput = useRef<HTMLInputElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
   const [rows, setRows] = useState<ImportedClient[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -63,11 +65,13 @@ export function ClientImportDialog({ close, onSave, registered }: { close: () =>
     finally { setBusy(false); }
   }
   return <Dialog open onOpenChange={(open) => { if (!open && !busy) close(); }}><DialogContent aria-describedby={undefined} className="flex max-h-[90dvh] w-[calc(100%-1rem)] max-w-xl flex-col gap-3 overflow-hidden p-4">
-    <DialogTitle>Importar clientes</DialogTitle>
+    <DialogTitle>Añadir clientes con foto o archivo</DialogTitle>
     <div className="grid grid-cols-2 gap-2">
-      <Button asChild variant="outline" disabled={busy} className="h-12"><label><Camera />Hacer foto<input type="file" aria-label="Hacer foto de clientes" capture="environment" accept="image/jpeg,image/png,image/webp" disabled={busy} className="hidden" onChange={(e) => { void read(e.target.files?.[0]); e.target.value = ''; }} /></label></Button>
-      <Button asChild variant="outline" disabled={busy} className="h-12"><label><Paperclip />Archivo<input type="file" aria-label="Adjuntar archivo de clientes" accept=".csv,.pdf,.docx,.txt,image/jpeg,image/png,image/webp" disabled={busy} className="hidden" onChange={(e) => { void read(e.target.files?.[0]); e.target.value = ''; }} /></label></Button>
+      <Button type="button" variant="outline" disabled={busy} className="h-12" onClick={() => cameraInput.current?.click()}><Camera />Hacer foto</Button>
+      <Button type="button" variant="outline" disabled={busy} className="h-12" onClick={() => fileInput.current?.click()}><Paperclip />Archivo o foto</Button>
     </div>
+    <input ref={cameraInput} type="file" aria-label="Hacer foto de clientes" capture="environment" accept="image/jpeg,image/png,image/webp" disabled={busy} className="hidden" onChange={(e) => { void read(e.target.files?.[0]); e.target.value = ''; }} />
+    <input ref={fileInput} type="file" aria-label="Adjuntar archivo de clientes" accept=".csv,.pdf,.docx,.txt,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" disabled={busy} className="hidden" onChange={(e) => { void read(e.target.files?.[0]); e.target.value = ''; }} />
     {busy && <p role="status" className="flex items-center gap-2 text-muted-foreground"><LoaderCircle className="animate-spin" />Leyendo clientes…</p>}
     {error && <p role="alert" className="break-words text-destructive">{error}</p>}
     {omitted > 0 && <p role="status" className="text-sm text-muted-foreground">{omitted} clientes ya registrados o repetidos omitidos.</p>}
