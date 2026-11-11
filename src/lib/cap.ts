@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { cacheGet, cacheSet, enqueue, getQueue } from "./offline";
+import { driverRoutes } from './driver-access';
 export type Ruta = Database['public']['Tables']['rutas']['Row'];
 export type Parada = Database['public']['Tables']['paradas']['Row'];
 export type Usuario = { id: string; nombre: string; email: string; rol: 'admin' | 'chofer' };
@@ -27,6 +28,12 @@ export async function paradas(id: string): Promise<Parada[]> {
   if (!navigator.onLine || getQueue().some((o) => o.kind === 'update' && o.table === 'paradas')) return cacheGet<Parada[]>('paradas:'+id, []);
   const { data, error } = await supabase.from('paradas').select('*').eq('ruta_id', id).order('orden');
   if (error) throw error; cacheSet('paradas:'+id, data); return data ?? [];
+}
+export async function misRutas(): Promise<Ruta[]> {
+  const { data } = await supabase.auth.getSession();
+  const id = data.session?.user.id;
+  if (!id) return [];
+  return driverRoutes(await rutas(), id);
 }
 export const metadata = (title: string, description: string) => ({ meta: [
   { title: `${title} · Cap Negret Reparto` }, { name: 'description', content: description },
