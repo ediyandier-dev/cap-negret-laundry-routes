@@ -57,6 +57,13 @@
       "when": 1794423496967,
       "tag": "0007_fractional_quantities",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794426044946,
+      "tag": "0008_stop_loading_checklist",
+      "breakpoints": true
     }
   ]
 }

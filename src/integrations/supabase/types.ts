@@ -174,6 +174,7 @@ export type Database = {
       }
       paradas: {
         Row: {
+          carros_cargados: boolean
           cliente_id: string
           cliente_nombre: string
           codigo_acceso: string | null
@@ -195,6 +196,7 @@ export type Database = {
           papel: boolean
           recogida: boolean
           ruta_id: string
+          sacas_cargadas: boolean
           salen_carros: number
           salen_carros_n: number
           salen_sacas: number
@@ -203,6 +205,7 @@ export type Database = {
           zona: string
         }
         Insert: {
+          carros_cargados?: boolean
           cliente_id: string
           cliente_nombre?: string
           codigo_acceso?: string | null
@@ -224,6 +227,7 @@ export type Database = {
           papel?: boolean
           recogida?: boolean
           ruta_id: string
+          sacas_cargadas?: boolean
           salen_carros?: number
           salen_carros_n?: number
           salen_sacas?: number
@@ -232,6 +236,7 @@ export type Database = {
           zona?: string
         }
         Update: {
+          carros_cargados?: boolean
           cliente_id?: string
           cliente_nombre?: string
           codigo_acceso?: string | null
@@ -253,6 +258,7 @@ export type Database = {
           papel?: boolean
           recogida?: boolean
           ruta_id?: string
+          sacas_cargadas?: boolean
           salen_carros?: number
           salen_carros_n?: number
           salen_sacas?: number
