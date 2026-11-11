@@ -3,6 +3,7 @@
 - [ ] Crear perfiles, roles seguros, rutas y paradas con permisos por campo.
 - [ ] Adaptar login y pantallas al administrador y al chófer.
 - [ ] Permitir al administrador crear, editar y eliminar cuentas; cada persona entra con su propio email y contraseña.
+- [ ] Mostrar Añadir chófer en administración y acceso explícito al apartado de chófer.
 - [ ] Crear editor de rutas y envío al chófer.
 - [ ] Importar ruta CSV con fecha, chófer, vista previa editable y reutilización de clientes.
 - [ ] Adaptar ruta del chófer, fotos, sincronización y seguimiento en tiempo real.
