@@ -12,7 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as IndexRouteImport } from './routes/index_'
+import { Route as LegacyIndexRouteImport } from './routes/legacy-index'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedChoferRouteImport } from './routes/_authenticated/chofer'
 import { Route as AuthenticatedClientesRouteImport } from './routes/_authenticated/clientes'
@@ -40,9 +40,9 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/index_',
-  path: '/index',
+const LegacyIndexRoute = LegacyIndexRouteImport.update({
+  id: '/legacy-index',
+  path: '/legacy-index',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -112,7 +112,7 @@ const AuthenticatedRepartoFechaClienteIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/index': typeof IndexRoute
+  '/legacy-index': typeof LegacyIndexRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/chofer': typeof AuthenticatedChoferRoute
   '/clientes': typeof AuthenticatedClientesRoute
@@ -129,7 +129,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/index': typeof IndexRoute
+  '/legacy-index': typeof LegacyIndexRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/chofer': typeof AuthenticatedChoferRoute
   '/clientes': typeof AuthenticatedClientesRoute
@@ -148,7 +148,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
-  '/index_': typeof IndexRoute
+  '/legacy-index': typeof LegacyIndexRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/chofer': typeof AuthenticatedChoferRoute
   '/_authenticated/clientes': typeof AuthenticatedClientesRoute
@@ -167,7 +167,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
-    | '/index'
+    | '/legacy-index'
     | '/admin'
     | '/chofer'
     | '/clientes'
@@ -184,7 +184,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
-    | '/index'
+    | '/legacy-index'
     | '/admin'
     | '/chofer'
     | '/clientes'
@@ -202,7 +202,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
-    | '/index_'
+    | '/legacy-index'
     | '/_authenticated/admin'
     | '/_authenticated/chofer'
     | '/_authenticated/clientes'
@@ -221,7 +221,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
-  IndexRoute: typeof IndexRoute
+  LegacyIndexRoute: typeof LegacyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -247,11 +247,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/index_': {
-      id: '/index_'
-      path: '/index'
-      fullPath: '/index'
-      preLoaderRoute: typeof IndexRouteImport
+    '/legacy-index': {
+      id: '/legacy-index'
+      path: '/legacy-index'
+      fullPath: '/legacy-index'
+      preLoaderRoute: typeof LegacyIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -379,7 +379,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
-  IndexRoute: IndexRoute,
+  LegacyIndexRoute: LegacyIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
