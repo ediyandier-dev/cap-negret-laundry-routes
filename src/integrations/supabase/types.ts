@@ -54,6 +54,7 @@ export type Database = {
           nombre: string
           notas: string | null
           orden: number
+          orden_entrega: number | null
           pago_contado: boolean
           papel: boolean
           tiene_llaves: boolean
@@ -70,6 +71,7 @@ export type Database = {
           nombre: string
           notas?: string | null
           orden?: number
+          orden_entrega?: number | null
           pago_contado?: boolean
           papel?: boolean
           tiene_llaves?: boolean
@@ -86,6 +88,7 @@ export type Database = {
           nombre?: string
           notas?: string | null
           orden?: number
+          orden_entrega?: number | null
           pago_contado?: boolean
           papel?: boolean
           tiene_llaves?: boolean
@@ -185,6 +188,7 @@ export type Database = {
           notas_admin: string
           observaciones: string
           orden: number
+          orden_entrega: number | null
           pago_contado: boolean
           papel: boolean
           recogida: boolean
@@ -209,6 +213,7 @@ export type Database = {
           notas_admin?: string
           observaciones?: string
           orden?: number
+          orden_entrega?: number | null
           pago_contado?: boolean
           papel?: boolean
           recogida?: boolean
@@ -233,6 +238,7 @@ export type Database = {
           notas_admin?: string
           observaciones?: string
           orden?: number
+          orden_entrega?: number | null
           pago_contado?: boolean
           papel?: boolean
           recogida?: boolean
