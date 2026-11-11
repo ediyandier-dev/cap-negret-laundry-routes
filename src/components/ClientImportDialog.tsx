@@ -6,8 +6,8 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
 import { extractClients } from '@/lib/client-import.functions';
-import { parseClientCsv, importedClientSchema, type ImportedClient } from '@/lib/client-import';
-import type { Cliente } from '@/lib/data';
+import { parseClientCsv, importedClientSchema, onlyNewClients, type ImportedClient } from '@/lib/client-import';
+import { getClientes, type Cliente } from '@/lib/data';
 
 function dataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -15,11 +15,20 @@ function dataUrl(file: File): Promise<string> {
     reader.onerror = () => reject(new Error('No se pudo abrir el archivo')); reader.readAsDataURL(file);
   });
 }
-export function ClientImportDialog({ close, onSave, nextOrder }: { close: () => void; onSave: (rows: Cliente[]) => void; nextOrder: number }) {
+export function ClientImportDialog({ close, onSave, registered }: { close: () => void; onSave: (rows: Cliente[]) => void; registered: Cliente[] }) {
   const extract = useServerFn(extractClients);
   const [rows, setRows] = useState<ImportedClient[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [omitted, setOmitted] = useState(0);
+  const [reviewed, setReviewed] = useState(false);
+  async function preview(imported: ImportedClient[]) {
+    const current = await getClientes();
+    const newRows = onlyNewClients(imported, [...registered, ...current]);
+    setRows(newRows);
+    setOmitted(imported.length - newRows.length);
+    setReviewed(true);
+  }
   async function read(file?: File) {
     if (!file) return;
     setError('');
@@ -27,23 +36,31 @@ export function ClientImportDialog({ close, onSave, nextOrder }: { close: () => 
     setBusy(true);
     try {
       const ext = file.name.split('.').pop()?.toLowerCase();
-      if (ext === 'csv') { setRows(parseClientCsv(await file.text())); return; }
+      if (ext === 'csv') { await preview(parseClientCsv(await file.text())); return; }
       if (!navigator.onLine) throw new Error('Conéctate para importar fotos y documentos');
       if (ext === 'docx' || ext === 'txt') {
         const content = ext === 'txt' ? await file.text() : (await (await import('mammoth/mammoth.browser')).extractRawText({ arrayBuffer: await file.arrayBuffer() })).value;
-        setRows(await extract({ data: { filename: file.name, kind: 'text', content } }));
+        await preview(await extract({ data: { filename: file.name, kind: 'text', content } }));
       } else if (ext === 'pdf' || ['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-        setRows(await extract({ data: { filename: file.name, kind: ext === 'pdf' ? 'pdf' : 'image', content: await dataUrl(file) } }));
+        await preview(await extract({ data: { filename: file.name, kind: ext === 'pdf' ? 'pdf' : 'image', content: await dataUrl(file) } }));
       } else throw new Error('Adjunta una foto JPG, PNG o WebP, un PDF, Word (.docx), TXT o CSV');
     } catch (e) { setError(e instanceof Error ? e.message : 'No se pudo leer el archivo'); }
     finally { setBusy(false); }
   }
   function patch(index: number, changes: Partial<ImportedClient>) { setRows((current) => current.map((r, i) => i === index ? { ...r, ...changes } : r)); }
-  function save() {
+  async function save() {
+    setBusy(true);
     try {
-      const clients = rows.map((r, i) => ({ ...importedClientSchema.parse(r), id: crypto.randomUUID(), orden: nextOrder + i }));
+      const current = await getClientes();
+      const allRegistered = [...registered, ...current];
+      const validated = rows.map((r) => importedClientSchema.parse(r));
+      const newRows = onlyNewClients(validated, allRegistered);
+      const nextOrder = Math.max(-1, ...allRegistered.map((c) => c.orden)) + 1;
+      const clients = newRows.map((r, i) => ({ ...r, id: crypto.randomUUID(), orden: nextOrder + i }));
+      if (!clients.length) { setRows([]); setOmitted((n) => n + rows.length); setReviewed(true); return; }
       onSave(clients);
     } catch { setError('Revisa los nombres y horarios antes de guardar'); }
+    finally { setBusy(false); }
   }
   return <Dialog open onOpenChange={(open) => { if (!open && !busy) close(); }}><DialogContent aria-describedby={undefined} className="flex max-h-[90dvh] w-[calc(100%-1rem)] max-w-xl flex-col gap-3 overflow-hidden p-4">
     <DialogTitle>Importar clientes</DialogTitle>
@@ -53,6 +70,8 @@ export function ClientImportDialog({ close, onSave, nextOrder }: { close: () => 
     </div>
     {busy && <p role="status" className="flex items-center gap-2 text-muted-foreground"><LoaderCircle className="animate-spin" />Leyendo clientes…</p>}
     {error && <p role="alert" className="break-words text-destructive">{error}</p>}
+    {omitted > 0 && <p role="status" className="text-sm text-muted-foreground">{omitted} clientes ya registrados o repetidos omitidos.</p>}
+    {reviewed && !rows.length && !busy && <p className="text-sm text-muted-foreground">No hay clientes nuevos para añadir.</p>}
     {!!rows.length && <>
       <h3 className="font-bold">Revisar clientes · {rows.length}</h3>
       <div className="min-h-0 flex-1 space-y-3 overflow-y-auto">

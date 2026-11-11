@@ -1,6 +1,7 @@
 import Papa from 'papaparse';
 import { z } from 'zod';
 import { esSi } from './ruta';
+import { normalizarCliente } from './route-csv';
 
 const hora = z.string().refine((value) => !value || /^([01]\d|2[0-3]):[0-5]\d$/.test(value), 'Hora no válida');
 export const importedClientSchema = z.object({
@@ -8,6 +9,15 @@ export const importedClientSchema = z.object({
   codigo_acceso: z.string(), tiene_llaves: z.boolean(), papel: z.boolean(), notas: z.string(), activo: z.boolean(),
 });
 export type ImportedClient = z.infer<typeof importedClientSchema>;
+export function onlyNewClients<T extends { nombre: string }>(rows: T[], registered: { nombre: string }[]): T[] {
+  const seen = new Set(registered.map((c) => normalizarCliente(c.nombre)));
+  return rows.filter((row) => {
+    const key = normalizarCliente(row.nombre);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 export function readImportedClients(text: string): ImportedClient[] {
   try { return z.object({ clientes: z.array(importedClientSchema).min(1) }).parse(JSON.parse(text)).clientes; }
   catch { throw new Error('No se pudieron leer clientes válidos. Revisa el archivo o prueba con una foto más clara.'); }
