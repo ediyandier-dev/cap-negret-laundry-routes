@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { loginDestination } from '@/lib/driver-access';
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -36,7 +37,7 @@ function AuthPage() {
       if (modo === "entrar") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/entrada", replace: true });
+        navigate({ to: loginDestination(apartado), replace: true });
       } else {
         const { error } = await supabase.auth.signUp({
           email,

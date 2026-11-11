@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { CapShell } from '@/components/CapShell';
-import { metadata, rutas } from '@/lib/cap';
-const q = queryOptions({ queryKey: ['rutas'], queryFn: rutas });
+import { metadata, misRutas } from '@/lib/cap';
+const q = queryOptions({ queryKey: ['mis-rutas'], queryFn: misRutas });
 export const Route = createFileRoute('/_authenticated/chofer')({ head: () => metadata('Mis rutas','Rutas enviadas al chófer.'), loader: ({ context }) => context.queryClient.ensureQueryData(q), component: ChoferPage });
 function ChoferPage() {
   const { data } = useSuspenseQuery(q);

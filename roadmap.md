@@ -1,4 +1,5 @@
 # Cap Negret Reparto
+- [x] Corregir el salto a administración y comprobar navegación e inicio con cuenta de repartidor.
 - [x] Reparar inicio de ruta y fotos del chófer, con comprobación real.
 - [x] Registrar inicio y duración de cada parada y regreso antes de llegada a lavandería.
 - [x] Mostrar gráficas y seguimiento compartido con avisos persistentes al administrador.

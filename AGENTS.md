@@ -36,4 +36,5 @@ use the editor.
 - Import routes through the transactional `crear_ruta_csv` RPC; client creation, reuse and stop insertion must succeed together.
 - Use user-scoped local caches and a durable ordered write queue in `src/lib/offline.ts`; never discard failed writes or mix accounts.
 - Keep private screens under the authenticated layout and enforce ownership through database RLS; offline cached sessions only grant local UI access.
+- Driver navigation follows the current driver section, not the account's admin role; the driver list and detail always scope to the signed-in assignee, while admin navigation is explicitly separate.
 - Generate the offline worker with vite-plugin-pwa and register solely through the preview-safe wrapper; previews must never acquire an app-shell worker.

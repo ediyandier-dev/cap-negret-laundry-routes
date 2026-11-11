@@ -8,8 +8,8 @@ import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { Play, Flag, Check, KeyRound, FileText } from 'lucide-react';
 import { CapShell } from '@/components/CapShell';
 import { Button } from '@/components/ui/button';
-import { metadata, rutas, paradas, guardarEstado } from '@/lib/cap';
-const q=(id:string)=>queryOptions({queryKey:['driver-route',id],queryFn:async()=>({r:(await rutas()).find((r)=>r.id===id),ps:await paradas(id)})});
+import { metadata, misRutas, paradas, guardarEstado } from '@/lib/cap';
+const q=(id:string)=>queryOptions({queryKey:['driver-route',id],queryFn:async()=>{const r=(await misRutas()).find((r)=>r.id===id);return {r,ps:r?await paradas(id):[]};}});
 export const Route=createFileRoute('/_authenticated/ruta-chofer/$id')({head:()=>metadata('Ruta del día','Paradas y recogida del chófer.'),loader:({context,params})=>context.queryClient.ensureQueryData(q(params.id)),component:DriverRoute});
 function DriverRoute(){
  const {id}=Route.useParams();const {data,refetch}=useSuspenseQuery(q(id));const r=data.r;
