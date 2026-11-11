@@ -69,9 +69,14 @@ let flushing = false;
 export async function flush(): Promise<void> {
   if (!isBrowser() || flushing || !navigator.onLine || !owner) return;
   flushing = true;
+  const syncOwner = owner;
+  const syncKey = queueKey();
   try {
     let q = getQueue();
     while (q.length) {
+      if (owner !== syncOwner) break;
+      const { data: session } = await supabase.auth.getSession();
+      if (session.session?.user.id !== syncOwner) break;
       const op = q[0];
       if (!op) break;
       let error: unknown = null;
@@ -88,14 +93,19 @@ export async function flush(): Promise<void> {
           .from("fotos")
           .upload(op.path, dataUrlToBlob(op.dataUrl), { upsert: true, contentType: "image/jpeg" });
         error = up.error;
-        if (!error) ({ error } = await supabase.from("fotos").upsert(op.foto as never));
+        if (!error) ({ error } = await supabase.from("fotos").upsert(op.foto as never, { onConflict: 'id', ignoreDuplicates: true }));
       }
       if (error) {
         console.warn("Sync error", error);
         // Never discard unsynchronised work, including validation failures.
         break;
       }
-      q = getQueue().slice(1);
+      if (owner !== syncOwner) {
+        const oldQueue = JSON.parse(localStorage.getItem(syncKey) || '[]') as Op[];
+        localStorage.setItem(syncKey, JSON.stringify(oldQueue.filter((x) => x.id !== op.id)));
+        break;
+      }
+      q = getQueue().filter((x) => x.id !== op.id);
       setQueue(q);
     }
   } finally {

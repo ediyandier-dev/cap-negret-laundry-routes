@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { CapShell } from '@/components/CapShell';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { StopPhotos } from '@/components/StopPhotos';
 import { metadata, rutas, paradas, usuarios } from '@/lib/cap';
 import { supabase } from '@/integrations/supabase/client';
 import { exportarInforme } from '@/lib/informe';
