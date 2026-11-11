@@ -20,10 +20,12 @@ import {
 export const Route = createFileRoute("/_authenticated/reparto/$fecha/$clienteId")({
   head: () => ({
     meta: [
-      { title: "Reparto del cliente · Reparto Lavandería" },
+      { title: "Reparto del cliente · Cap Negret Reparto" },
       { name: "description", content: "Carros, sacas, recogida, observaciones y fotos." },
-      { property: "og:title", content: "Reparto del cliente · Reparto Lavandería" },
+      { property: "og:title", content: "Reparto del cliente · Cap Negret Reparto" },
       { property: "og:description", content: "Carros, sacas, recogida, observaciones y fotos." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: DetallePage,

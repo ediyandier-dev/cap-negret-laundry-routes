@@ -1,4 +1,8 @@
 # Cap Negret Reparto
+- [x] Reparar inicio de ruta y fotos del chófer, con comprobación real.
+- [x] Registrar inicio y duración de cada parada y regreso antes de llegada a lavandería.
+- [x] Mostrar gráficas y seguimiento compartido con avisos persistentes al administrador.
+- [x] Validar permisos, tiempos y flujo completo sin dejar datos de prueba.
 - [x] Incorporar nuevo nombre, granate/blanco e icono aprobado sin modificar.
 - [x] Crear perfiles, roles seguros, rutas y paradas con permisos por campo.
 - [x] Adaptar login y pantallas al administrador y al chófer.

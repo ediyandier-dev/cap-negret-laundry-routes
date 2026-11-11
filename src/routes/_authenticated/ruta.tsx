@@ -22,10 +22,12 @@ import { agruparPorZona, horaCorta, totales } from "@/lib/ruta";
 export const Route = createFileRoute("/_authenticated/ruta")({
   head: () => ({
     meta: [
-      { title: "Ruta del día · Reparto Lavandería" },
+      { title: "Ruta del día · Cap Negret Reparto" },
       { name: "description", content: "Clientes de hoy agrupados por zona." },
-      { property: "og:title", content: "Ruta del día · Reparto Lavandería" },
+      { property: "og:title", content: "Ruta del día · Cap Negret Reparto" },
       { property: "og:description", content: "Clientes de hoy agrupados por zona." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: RutaPage,
