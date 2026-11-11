@@ -85,7 +85,8 @@ export async function flush(): Promise<void> {
           .from(op.table)
           .upsert(op.row as never, op.onConflict ? { onConflict: op.onConflict } : undefined));
       } else if (op.kind === "update") {
-        ({ error } = await supabase.from(op.table).update(op.row as never).eq('id', op.rowId));
+        const result = await supabase.from(op.table).update(op.row as never).eq('id', op.rowId).select('id');
+        error = result.error || (!result.data?.length ? new Error('El cambio no pudo guardarse: revisa el acceso a la ruta') : null);
       } else if (op.kind === "delete") {
         ({ error } = await supabase.from(op.table).delete().eq("id", op.rowId));
       } else {
@@ -97,6 +98,7 @@ export async function flush(): Promise<void> {
       }
       if (error) {
         console.warn("Sync error", error);
+        window.dispatchEvent(new CustomEvent('rl:sync-error', { detail: error instanceof Error ? error.message : (error as { message?: string }).message || 'No se pudo sincronizar' }));
         // Never discard unsynchronised work, including validation failures.
         break;
       }
@@ -110,6 +112,7 @@ export async function flush(): Promise<void> {
     }
   } finally {
     flushing = false;
+    window.dispatchEvent(new Event('rl:synced'));
   }
 }
 

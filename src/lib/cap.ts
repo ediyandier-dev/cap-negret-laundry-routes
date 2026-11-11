@@ -34,14 +34,14 @@ export const metadata = (title: string, description: string) => ({ meta: [
   { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
 ] });
 
-export function guardarRecogida(p: Parada, patch: Partial<Pick<Parada,'recogida'|'entran_carros'|'entran_sacas'|'observaciones'|'completada'|'hora_completada'>>) {
+export function guardarRecogida(p: Parada, patch: Partial<Pick<Parada,'recogida'|'entran_carros'|'entran_sacas'|'observaciones'|'completada'|'hora_completada'|'hora_inicio'>>) {
   const next = { ...p, ...patch };
   const rows = cacheGet<Parada[]>('paradas:'+p.ruta_id, []);
   cacheSet('paradas:'+p.ruta_id, rows.map((r) => r.id === p.id ? next : r));
   enqueue({ kind: 'update', table: 'paradas', rowId: p.id, row: patch });
   return next;
 }
-export function guardarEstado(r: Ruta, patch: Partial<Pick<Ruta,'estado'|'hora_salida'|'hora_llegada'>>) {
+export function guardarEstado(r: Ruta, patch: Partial<Pick<Ruta,'estado'|'hora_salida'|'hora_llegada'|'hora_regreso'>>) {
   const next={...r,...patch};
   cacheSet('rutas', cacheGet<Ruta[]>('rutas',[]).map((x)=>x.id===r.id?next:x));
   enqueue({kind:'update',table:'rutas',rowId:r.id,row:patch});return next;

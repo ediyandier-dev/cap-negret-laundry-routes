@@ -1,0 +1,15 @@
+export function secondsBetween(start: string | null, end: string | null, now = Date.now()) {
+  if (!start) return 0;
+  const seconds = ((end ? Date.parse(end) : now) - Date.parse(start)) / 1000;
+  return Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+}
+export function duration(seconds: number) {
+  const h = Math.floor(seconds / 3600), m = Math.floor(seconds % 3600 / 60), s = seconds % 60;
+  return `${h ? `${h} h ` : ''}${m} min ${s} s`;
+}
+export function routeStage(r: { estado: string; hora_regreso: string | null }) {
+  return r.estado === 'terminada' ? 'En lavandería · Finalizada' : r.hora_regreso ? 'De regreso a la lavandería' : r.estado === 'en_curso' ? 'En reparto' : r.estado === 'enviada' ? 'Lista para salir' : 'Borrador';
+}
+export function canReturn(stops: { completada: boolean }[]) {
+  return stops.length > 0 && stops.every(p => p.completada);
+}
