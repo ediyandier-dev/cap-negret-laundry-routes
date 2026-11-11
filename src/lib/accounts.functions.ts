@@ -1,9 +1,10 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import { emailDeCodigo, generarCodigo } from './codigo';
 
 export const gestionarCuenta = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ accion: z.enum(['crear','editar','borrar']), id: z.string().uuid().optional(), nombre: z.string().min(1), email: z.string().email(), rol: z.enum(['admin','chofer']), password: z.string().optional() }))
+  .inputValidator(z.object({ accion: z.enum(['crear','editar','borrar','codigo']), id: z.string().uuid().optional(), nombre: z.string().min(1), email: z.string().email().or(z.literal('')), conCodigo: z.boolean().optional(), rol: z.enum(['admin','chofer']), password: z.string().optional() }))
   .handler(async ({ data, context }) => {
     const role = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
     if (role.error || !role.data) throw new Error('Solo el administrador puede gestionar cuentas');
@@ -17,6 +18,17 @@ export const gestionarCuenta = createServerFn({ method: 'POST' }).middleware([re
       if (deleted.error) throw new Error('No se pudo eliminar la cuenta');
       return { ok: true };
     }
+    if (data.accion === 'codigo') {
+      if (!data.id) throw new Error('Falta la cuenta');
+      const codigo = generarCodigo(); const email = emailDeCodigo(codigo);
+      const up = await supabaseAdmin.auth.admin.updateUserById(data.id, { email, password: codigo, email_confirm: true });
+      if (up.error) throw new Error('No se pudo generar el código');
+      await supabaseAdmin.from('profiles').update({ email }).eq('id', data.id);
+      return { ok: true, codigo };
+    }
+    let codigo: string | undefined;
+    if (data.accion === 'crear' && data.conCodigo) { codigo = generarCodigo(); data.email = emailDeCodigo(codigo); data.password = codigo; }
+    if (!data.email) throw new Error('Falta el email');
     let id = data.id;
     if (data.accion === 'crear') {
       if (!data.password || data.password.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres');
@@ -32,5 +44,5 @@ export const gestionarCuenta = createServerFn({ method: 'POST' }).middleware([re
     const profile = await supabaseAdmin.from('profiles').update({ nombre: data.nombre, email: data.email }).eq('id', id);
     const assignedRole = await supabaseAdmin.from('user_roles').upsert({ user_id: id, role: data.rol }, { onConflict: 'user_id' });
     if (profile.error || assignedRole.error) throw new Error('La cuenta está creada, pero no se pudieron guardar sus datos');
-    return { ok: true };
+    return { ok: true, codigo };
   });
