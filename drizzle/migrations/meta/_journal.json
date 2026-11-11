@@ -29,6 +29,13 @@
       "when": 1794418217781,
       "tag": "0003_route_timing_return_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794419834528,
+      "tag": "0004_driver_delivered_counts_no_stop_timer",
+      "breakpoints": true
     }
   ]
 }
