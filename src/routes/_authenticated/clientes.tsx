@@ -65,7 +65,7 @@ function ClientesPage() {
         deleteCliente(c.id); setClientes((p) => p.filter((x) => x.id !== c.id)); toast.success("Cliente borrado");
       }} />)}</div></SortableContext></DndContext>}
     {edit && <ClienteForm value={edit} onSave={guardar} close={() => setEdit(null)} zonas={zonas} />}
-    {importOpen && <ClientImportDialog close={() => setImportOpen(false)} nextOrder={Math.max(-1, ...clientes.map((c) => c.orden)) + 1} onSave={(cs) => { saveClientesBulk(cs); setClientes((p) => [...p, ...cs]); setImportOpen(false); toast.success(`${cs.length} clientes guardados`); }} />}
+    {importOpen && <ClientImportDialog close={() => setImportOpen(false)} registered={clientes} onSave={(cs) => { saveClientesBulk(cs); setClientes((p) => [...p, ...cs]); setImportOpen(false); toast.success(`${cs.length} clientes guardados`); }} />}
   </CapShell>;
 }
 
