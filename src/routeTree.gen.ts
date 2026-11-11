@@ -21,6 +21,7 @@ import { Route as AuthenticatedCuentasRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedEntradaRouteImport } from './routes/_authenticated/entrada'
 import { Route as AuthenticatedHistorialRouteImport } from './routes/_authenticated/historial'
 import { Route as AuthenticatedRutaRouteImport } from './routes/_authenticated/ruta'
+import { Route as AuthenticatedVehiculosRouteImport } from './routes/_authenticated/vehiculos'
 import { Route as AuthenticatedParadaIdRouteImport } from './routes/_authenticated/parada.$id'
 import { Route as AuthenticatedRutaAdminIdRouteImport } from './routes/_authenticated/ruta-admin.$id'
 import { Route as AuthenticatedRutaChoferIdRouteImport } from './routes/_authenticated/ruta-chofer.$id'
@@ -85,6 +86,11 @@ const AuthenticatedRutaRoute = AuthenticatedRutaRouteImport.update({
   path: '/ruta',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVehiculosRoute = AuthenticatedVehiculosRouteImport.update({
+  id: '/vehiculos',
+  path: '/vehiculos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedParadaIdRoute = AuthenticatedParadaIdRouteImport.update({
   id: '/parada/$id',
   path: '/parada/$id',
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/entrada': typeof AuthenticatedEntradaRoute
   '/historial': typeof AuthenticatedHistorialRoute
   '/ruta': typeof AuthenticatedRutaRoute
+  '/vehiculos': typeof AuthenticatedVehiculosRoute
   '/parada/$id': typeof AuthenticatedParadaIdRoute
   '/ruta-admin/$id': typeof AuthenticatedRutaAdminIdRoute
   '/ruta-chofer/$id': typeof AuthenticatedRutaChoferIdRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/entrada': typeof AuthenticatedEntradaRoute
   '/historial': typeof AuthenticatedHistorialRoute
   '/ruta': typeof AuthenticatedRutaRoute
+  '/vehiculos': typeof AuthenticatedVehiculosRoute
   '/parada/$id': typeof AuthenticatedParadaIdRoute
   '/ruta-admin/$id': typeof AuthenticatedRutaAdminIdRoute
   '/ruta-chofer/$id': typeof AuthenticatedRutaChoferIdRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/_authenticated/entrada': typeof AuthenticatedEntradaRoute
   '/_authenticated/historial': typeof AuthenticatedHistorialRoute
   '/_authenticated/ruta': typeof AuthenticatedRutaRoute
+  '/_authenticated/vehiculos': typeof AuthenticatedVehiculosRoute
   '/_authenticated/parada/$id': typeof AuthenticatedParadaIdRoute
   '/_authenticated/ruta-admin/$id': typeof AuthenticatedRutaAdminIdRoute
   '/_authenticated/ruta-chofer/$id': typeof AuthenticatedRutaChoferIdRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
     | '/entrada'
     | '/historial'
     | '/ruta'
+    | '/vehiculos'
     | '/parada/$id'
     | '/ruta-admin/$id'
     | '/ruta-chofer/$id'
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/entrada'
     | '/historial'
     | '/ruta'
+    | '/vehiculos'
     | '/parada/$id'
     | '/ruta-admin/$id'
     | '/ruta-chofer/$id'
@@ -211,6 +222,7 @@ export interface FileRouteTypes {
     | '/_authenticated/entrada'
     | '/_authenticated/historial'
     | '/_authenticated/ruta'
+    | '/_authenticated/vehiculos'
     | '/_authenticated/parada/$id'
     | '/_authenticated/ruta-admin/$id'
     | '/_authenticated/ruta-chofer/$id'
@@ -310,6 +322,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRutaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/vehiculos': {
+      id: '/_authenticated/vehiculos'
+      path: '/vehiculos'
+      fullPath: '/vehiculos'
+      preLoaderRoute: typeof AuthenticatedVehiculosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/parada/$id': {
       id: '/_authenticated/parada/$id'
       path: '/parada/$id'
@@ -350,6 +369,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedEntradaRoute: typeof AuthenticatedEntradaRoute
   AuthenticatedHistorialRoute: typeof AuthenticatedHistorialRoute
   AuthenticatedRutaRoute: typeof AuthenticatedRutaRoute
+  AuthenticatedVehiculosRoute: typeof AuthenticatedVehiculosRoute
   AuthenticatedParadaIdRoute: typeof AuthenticatedParadaIdRoute
   AuthenticatedRutaAdminIdRoute: typeof AuthenticatedRutaAdminIdRoute
   AuthenticatedRutaChoferIdRoute: typeof AuthenticatedRutaChoferIdRoute
@@ -365,6 +385,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEntradaRoute: AuthenticatedEntradaRoute,
   AuthenticatedHistorialRoute: AuthenticatedHistorialRoute,
   AuthenticatedRutaRoute: AuthenticatedRutaRoute,
+  AuthenticatedVehiculosRoute: AuthenticatedVehiculosRoute,
   AuthenticatedParadaIdRoute: AuthenticatedParadaIdRoute,
   AuthenticatedRutaAdminIdRoute: AuthenticatedRutaAdminIdRoute,
   AuthenticatedRutaChoferIdRoute: AuthenticatedRutaChoferIdRoute,

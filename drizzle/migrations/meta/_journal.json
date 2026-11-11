@@ -43,6 +43,13 @@
       "when": 1794420064367,
       "tag": "0005_record_delivery_order",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794421328182,
+      "tag": "0006_vehicles",
+      "breakpoints": true
     }
   ]
 }
