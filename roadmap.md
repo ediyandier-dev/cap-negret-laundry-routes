@@ -1,4 +1,12 @@
-# Reparto Lavandería
+# Cap Negret Reparto
+- [ ] Incorporar nuevo nombre, granate/blanco e icono adjunto sin modificar.
+- [ ] Crear perfiles, roles seguros, rutas y paradas con permisos por campo.
+- [ ] Adaptar login y pantallas al administrador y al chófer.
+- [ ] Crear editor de rutas y envío al chófer.
+- [ ] Importar ruta CSV con fecha, chófer, vista previa editable y reutilización de clientes.
+- [ ] Adaptar ruta del chófer, fotos, sincronización y seguimiento en tiempo real.
+- [ ] Adaptar historial y PDF con filtros por ruta y chófer.
+- [ ] Aclarar entrega estática para Netlify, incompatible con el framework fijado del proyecto.
 - [x] Crear tablas vacías y almacenamiento privado.
 - [x] Crear ruta diaria y detalle del reparto.
 - [ ] Completar gestión de clientes, CSV y reordenación.
