@@ -22,6 +22,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const navigate = useNavigate();
   const [modo, setModo] = useState<"entrar" | "registro">("entrar");
+  const [apartado, setApartado] = useState<"chofer" | "admin">("chofer");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -56,7 +57,8 @@ function AuthPage() {
       <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-center text-center">
         <img src="/icon-512.png" width={112} height={112} alt="Vehículo rojo y blanco de Cap Negret Reparto" className="rounded-lg" />
         <h1 className="mt-5 text-3xl font-black">Cap Negret Reparto</h1>
-        <p className="mt-1 opacity-80">{modo === "entrar" ? "Entra para ver tu ruta" : "Crea tu cuenta de chófer"}</p>
+        <p className="mt-1 opacity-80">{apartado === "chofer" ? "Acceso de chófer" : "Acceso de administración"}</p>
+        <div className="mt-4 grid w-full grid-cols-2 gap-2"><Button type="button" variant={apartado === "chofer" ? "default" : "header"} className="h-12" onClick={() => setApartado("chofer")}>Chófer</Button><Button type="button" variant={apartado === "admin" ? "default" : "header"} className="h-12" onClick={() => setApartado("admin")}>Administrador</Button></div>
       </div>
       <form onSubmit={submit} className="mx-auto mt-8 w-full max-w-sm space-y-4 rounded-2xl bg-card p-5 text-card-foreground">
         <div className="space-y-2">
