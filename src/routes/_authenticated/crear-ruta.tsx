@@ -27,23 +27,9 @@ function CrearRutaPage() {
     if (!navigator.onLine) { toast.error('Conéctate para crear y enviar rutas'); return; }
     setBusy(true);
     try {
-      const routeId = crypto.randomUUID();
-      const created = await supabase.from('rutas').insert({ id: routeId, fecha, chofer_id: chofer, matricula, estado: 'borrador' });
-      if (created.error) throw created.error;
-      const known = new Map(clients.map((c) => [normalizarCliente(c.nombre), c]));
-      const stops = [];
-      for (const [index, row] of rows.entries()) {
-        if (!row.cliente.trim()) throw new Error('Todas las paradas necesitan un cliente');
-        let c = known.get(normalizarCliente(row.cliente));
-        if (!c) {
-          const inserted = await supabase.from('clientes').insert({ nombre: row.cliente.trim(), zona: row.zona, hora_apertura: row.hora_apertura, hora_recogida: row.hora_reparto, codigo_acceso: row.codigo_acceso, tiene_llaves: row.llaves, papel: row.papel, pago_contado: row.pago_contado, notas: row.notas, activo: true }).select().single();
-          if (inserted.error) throw inserted.error;
-          c = inserted.data; known.set(normalizarCliente(c.nombre), c);
-        }
-        stops.push({ ruta_id: routeId, cliente_id: c.id, orden: index, cliente_nombre: row.cliente, zona: row.zona, hora_apertura: row.hora_apertura, hora_recogida: row.hora_reparto, codigo_acceso: row.codigo_acceso, tiene_llaves: row.llaves, pago_contado: row.pago_contado, salen_carros: row.salen_carros, salen_sacas: row.salen_sacas, papel: row.papel, notas_admin: row.notas, recogida: row.recogida });
-      }
-      const inserted = await supabase.from('paradas').insert(stops);
-      if (inserted.error) throw inserted.error;
+      const created = await supabase.rpc('crear_ruta_csv', { _fecha: fecha, _chofer: chofer, _matricula: matricula, _filas: rows.map(({ key, ...r }) => r) });
+      if (created.error || !created.data) throw new Error(created.error?.message || 'No se pudo crear la ruta');
+      const routeId = created.data;
       await qc.invalidateQueries(); toast.success('Ruta guardada en borrador'); navigate({ to: '/ruta-admin/$id', params: { id: routeId } });
     } catch (e) { toast.error((e as Error).message); } finally { setBusy(false); }
   }
