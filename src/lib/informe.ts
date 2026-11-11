@@ -11,10 +11,10 @@ export function exportarInforme(fecha: string, clientes: Cliente[], repartos: Re
   doc.text(`Matrícula: ${jornada.matricula || "—"}     Chófer: ${jornada.chofer || "—"}`, 14, 31);
   const rows = [...clientes].sort((a, b) => a.orden - b.orden).map((c) => {
     const r = repartos.find((x) => x.cliente_id === c.id);
-    return [c.zona, c.hora_apertura || "", c.hora_recogida || "", c.nombre, (r?.papel ?? c.papel) ? "X" : "", c.tiene_llaves ? "X" : "", c.codigo_acceso || "", r?.recogida ? "X" : "", r?.salen_carros ?? "", r?.salen_sacas ?? "", r?.entran_carros ?? "", r?.entran_sacas ?? ""];
+    return [c.zona, c.hora_apertura || "", c.hora_recogida || "", c.nombre, (r?.papel ?? c.papel) ? "X" : "", (r as { pago_contado?: boolean } | undefined)?.pago_contado ? "X" : "", c.tiene_llaves ? "X" : "", c.codigo_acceso || "", r?.recogida ? "X" : "", r?.salen_carros ?? "", r?.salen_sacas ?? "", r?.entran_carros ?? "", r?.entran_sacas ?? ""];
   });
   const t = totales(repartos);
-  autoTable(doc, { startY: 37, theme: "grid", head: [["Zona", "H.Ap.", "H.Re.", "Cliente", "Pa", "Ll", "Cód.Ac.", "R", "SC", "SS", "CE", "SE"]], body: rows, foot: [["TOTALES", "", "", "", "", "", "", "", t.sc, t.ss, t.ce, t.se]],
+  autoTable(doc, { startY: 37, theme: "grid", head: [["Zona", "H.Ap.", "H.Re.", "Cliente", "Pa", "PC", "Ll", "Cód.Ac.", "R", "SC", "SS", "CE", "SE"]], body: rows, foot: [["TOTALES", "", "", "", "", "", "", "", "", t.sc, t.ss, t.ce, t.se]],
     styles: { fontSize: 9, textColor: 0, lineColor: 0, lineWidth: 0.2, cellPadding: 2.5 }, headStyles: { fillColor: 255, textColor: 0, fontStyle: "bold" }, footStyles: { fillColor: 255, textColor: 0, fontStyle: "bold" }, columnStyles: { 3: { cellWidth: 56 } }, margin: { left: 14, right: 14 } });
   return deliverFile(doc.output("blob"), `reparto-${fecha}.pdf`);
 }
