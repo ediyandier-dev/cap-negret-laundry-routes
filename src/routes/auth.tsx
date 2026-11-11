@@ -10,9 +10,9 @@ export const Route = createFileRoute("/auth")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Entrar · Reparto Lavandería" },
+      { title: "Entrar · Cap Negret Reparto" },
       { name: "description", content: "Accede a tu ruta de reparto." },
-      { property: "og:title", content: "Entrar · Reparto Lavandería" },
+      { property: "og:title", content: "Entrar · Cap Negret Reparto" },
       { property: "og:description", content: "Accede a tu ruta de reparto." },
     ],
   }),
@@ -33,7 +33,7 @@ function AuthPage() {
       if (modo === "entrar") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/ruta", replace: true });
+        navigate({ to: "/entrada", replace: true });
       } else {
         const { error } = await supabase.auth.signUp({
           email,
@@ -54,8 +54,8 @@ function AuthPage() {
   return (
     <div className="flex min-h-screen flex-col bg-header px-6 py-10 text-header-foreground">
       <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-center text-center">
-        <img src="/icon-512.png" width={112} height={112} alt="Vehículo rojo y blanco de Reparto Lavandería" className="rounded-lg" />
-        <h1 className="mt-5 text-3xl font-black">Reparto Lavandería</h1>
+        <img src="/icon-512.png" width={112} height={112} alt="Vehículo rojo y blanco de Cap Negret Reparto" className="rounded-lg" />
+        <h1 className="mt-5 text-3xl font-black">Cap Negret Reparto</h1>
         <p className="mt-1 opacity-80">{modo === "entrar" ? "Entra para ver tu ruta" : "Crea tu cuenta de chófer"}</p>
       </div>
       <form onSubmit={submit} className="mx-auto mt-8 w-full max-w-sm space-y-4 rounded-2xl bg-card p-5 text-card-foreground">

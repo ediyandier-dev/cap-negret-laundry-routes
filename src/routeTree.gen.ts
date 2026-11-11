@@ -13,11 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedChoferRouteImport } from './routes/_authenticated/chofer'
 import { Route as AuthenticatedClientesRouteImport } from './routes/_authenticated/clientes'
 import { Route as AuthenticatedCrearRutaRouteImport } from './routes/_authenticated/crear-ruta'
 import { Route as AuthenticatedCuentasRouteImport } from './routes/_authenticated/cuentas'
+import { Route as AuthenticatedEntradaRouteImport } from './routes/_authenticated/entrada'
 import { Route as AuthenticatedHistorialRouteImport } from './routes/_authenticated/historial'
 import { Route as AuthenticatedRutaRouteImport } from './routes/_authenticated/ruta'
+import { Route as AuthenticatedRutaAdminIdRouteImport } from './routes/_authenticated/ruta-admin.$id'
 import { Route as AuthenticatedRepartoFechaClienteIdRouteImport } from './routes/_authenticated/reparto.$fecha.$clienteId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -39,6 +42,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedChoferRoute = AuthenticatedChoferRouteImport.update({
+  id: '/chofer',
+  path: '/chofer',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedClientesRoute = AuthenticatedClientesRouteImport.update({
   id: '/clientes',
   path: '/clientes',
@@ -54,6 +62,11 @@ const AuthenticatedCuentasRoute = AuthenticatedCuentasRouteImport.update({
   path: '/cuentas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedEntradaRoute = AuthenticatedEntradaRouteImport.update({
+  id: '/entrada',
+  path: '/entrada',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedHistorialRoute = AuthenticatedHistorialRouteImport.update({
   id: '/historial',
   path: '/historial',
@@ -64,6 +77,12 @@ const AuthenticatedRutaRoute = AuthenticatedRutaRouteImport.update({
   path: '/ruta',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedRutaAdminIdRoute =
+  AuthenticatedRutaAdminIdRouteImport.update({
+    id: '/ruta-admin/$id',
+    path: '/ruta-admin/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedRepartoFechaClienteIdRoute =
   AuthenticatedRepartoFechaClienteIdRouteImport.update({
     id: '/reparto/$fecha/$clienteId',
@@ -75,22 +94,28 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/chofer': typeof AuthenticatedChoferRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/crear-ruta': typeof AuthenticatedCrearRutaRoute
   '/cuentas': typeof AuthenticatedCuentasRoute
+  '/entrada': typeof AuthenticatedEntradaRoute
   '/historial': typeof AuthenticatedHistorialRoute
   '/ruta': typeof AuthenticatedRutaRoute
+  '/ruta-admin/$id': typeof AuthenticatedRutaAdminIdRoute
   '/reparto/$fecha/$clienteId': typeof AuthenticatedRepartoFechaClienteIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/chofer': typeof AuthenticatedChoferRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/crear-ruta': typeof AuthenticatedCrearRutaRoute
   '/cuentas': typeof AuthenticatedCuentasRoute
+  '/entrada': typeof AuthenticatedEntradaRoute
   '/historial': typeof AuthenticatedHistorialRoute
   '/ruta': typeof AuthenticatedRutaRoute
+  '/ruta-admin/$id': typeof AuthenticatedRutaAdminIdRoute
   '/reparto/$fecha/$clienteId': typeof AuthenticatedRepartoFechaClienteIdRoute
 }
 export interface FileRoutesById {
@@ -99,11 +124,14 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/chofer': typeof AuthenticatedChoferRoute
   '/_authenticated/clientes': typeof AuthenticatedClientesRoute
   '/_authenticated/crear-ruta': typeof AuthenticatedCrearRutaRoute
   '/_authenticated/cuentas': typeof AuthenticatedCuentasRoute
+  '/_authenticated/entrada': typeof AuthenticatedEntradaRoute
   '/_authenticated/historial': typeof AuthenticatedHistorialRoute
   '/_authenticated/ruta': typeof AuthenticatedRutaRoute
+  '/_authenticated/ruta-admin/$id': typeof AuthenticatedRutaAdminIdRoute
   '/_authenticated/reparto/$fecha/$clienteId': typeof AuthenticatedRepartoFechaClienteIdRoute
 }
 export interface FileRouteTypes {
@@ -112,22 +140,28 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/admin'
+    | '/chofer'
     | '/clientes'
     | '/crear-ruta'
     | '/cuentas'
+    | '/entrada'
     | '/historial'
     | '/ruta'
+    | '/ruta-admin/$id'
     | '/reparto/$fecha/$clienteId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/admin'
+    | '/chofer'
     | '/clientes'
     | '/crear-ruta'
     | '/cuentas'
+    | '/entrada'
     | '/historial'
     | '/ruta'
+    | '/ruta-admin/$id'
     | '/reparto/$fecha/$clienteId'
   id:
     | '__root__'
@@ -135,11 +169,14 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/_authenticated/admin'
+    | '/_authenticated/chofer'
     | '/_authenticated/clientes'
     | '/_authenticated/crear-ruta'
     | '/_authenticated/cuentas'
+    | '/_authenticated/entrada'
     | '/_authenticated/historial'
     | '/_authenticated/ruta'
+    | '/_authenticated/ruta-admin/$id'
     | '/_authenticated/reparto/$fecha/$clienteId'
   fileRoutesById: FileRoutesById
 }
@@ -179,6 +216,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/chofer': {
+      id: '/_authenticated/chofer'
+      path: '/chofer'
+      fullPath: '/chofer'
+      preLoaderRoute: typeof AuthenticatedChoferRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/clientes': {
       id: '/_authenticated/clientes'
       path: '/clientes'
@@ -200,6 +244,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCuentasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/entrada': {
+      id: '/_authenticated/entrada'
+      path: '/entrada'
+      fullPath: '/entrada'
+      preLoaderRoute: typeof AuthenticatedEntradaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/historial': {
       id: '/_authenticated/historial'
       path: '/historial'
@@ -214,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRutaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/ruta-admin/$id': {
+      id: '/_authenticated/ruta-admin/$id'
+      path: '/ruta-admin/$id'
+      fullPath: '/ruta-admin/$id'
+      preLoaderRoute: typeof AuthenticatedRutaAdminIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/reparto/$fecha/$clienteId': {
       id: '/_authenticated/reparto/$fecha/$clienteId'
       path: '/reparto/$fecha/$clienteId'
@@ -226,21 +284,27 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedChoferRoute: typeof AuthenticatedChoferRoute
   AuthenticatedClientesRoute: typeof AuthenticatedClientesRoute
   AuthenticatedCrearRutaRoute: typeof AuthenticatedCrearRutaRoute
   AuthenticatedCuentasRoute: typeof AuthenticatedCuentasRoute
+  AuthenticatedEntradaRoute: typeof AuthenticatedEntradaRoute
   AuthenticatedHistorialRoute: typeof AuthenticatedHistorialRoute
   AuthenticatedRutaRoute: typeof AuthenticatedRutaRoute
+  AuthenticatedRutaAdminIdRoute: typeof AuthenticatedRutaAdminIdRoute
   AuthenticatedRepartoFechaClienteIdRoute: typeof AuthenticatedRepartoFechaClienteIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedChoferRoute: AuthenticatedChoferRoute,
   AuthenticatedClientesRoute: AuthenticatedClientesRoute,
   AuthenticatedCrearRutaRoute: AuthenticatedCrearRutaRoute,
   AuthenticatedCuentasRoute: AuthenticatedCuentasRoute,
+  AuthenticatedEntradaRoute: AuthenticatedEntradaRoute,
   AuthenticatedHistorialRoute: AuthenticatedHistorialRoute,
   AuthenticatedRutaRoute: AuthenticatedRutaRoute,
+  AuthenticatedRutaAdminIdRoute: AuthenticatedRutaAdminIdRoute,
   AuthenticatedRepartoFechaClienteIdRoute:
     AuthenticatedRepartoFechaClienteIdRoute,
 }

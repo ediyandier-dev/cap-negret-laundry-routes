@@ -1,10 +1,10 @@
 {
-  "name": "Reparto Lavandería",
+  "name": "Cap Negret Reparto",
   "short_name": "Reparto",
-  "start_url": "/ruta",
+  "start_url": "/entrada",
   "display": "standalone",
   "background_color": "#f5f7fa",
-  "theme_color": "#1b2333",
+  "theme_color": "#9B2335",
   "lang": "es",
   "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
 }
