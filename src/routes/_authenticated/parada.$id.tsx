@@ -5,6 +5,7 @@ import { Plus,Minus,Check } from 'lucide-react';
 import { CapShell } from '@/components/CapShell';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import { StopPhotos } from '@/components/StopPhotos';
 import { metadata,paradas,guardarRecogida } from '@/lib/cap';
 const q=(ruta:string)=>queryOptions({queryKey:['paradas-driver',ruta],queryFn:()=>paradas(ruta)});
 export const Route=createFileRoute('/_authenticated/parada/$id')({validateSearch:(s:Record<string,unknown>)=>({ruta:String(s['ruta']||'')}),head:()=>metadata('Recogida','Registra lo recogido en la parada.'),loader:({context,location})=>context.queryClient.ensureQueryData(q(String(new URLSearchParams(location.searchStr).get('ruta')||''))),component:Stop});

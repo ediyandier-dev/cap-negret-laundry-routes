@@ -20,7 +20,9 @@ import { Route as AuthenticatedCuentasRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedEntradaRouteImport } from './routes/_authenticated/entrada'
 import { Route as AuthenticatedHistorialRouteImport } from './routes/_authenticated/historial'
 import { Route as AuthenticatedRutaRouteImport } from './routes/_authenticated/ruta'
+import { Route as AuthenticatedParadaIdRouteImport } from './routes/_authenticated/parada.$id'
 import { Route as AuthenticatedRutaAdminIdRouteImport } from './routes/_authenticated/ruta-admin.$id'
+import { Route as AuthenticatedRutaChoferIdRouteImport } from './routes/_authenticated/ruta-chofer.$id'
 import { Route as AuthenticatedRepartoFechaClienteIdRouteImport } from './routes/_authenticated/reparto.$fecha.$clienteId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -77,10 +79,21 @@ const AuthenticatedRutaRoute = AuthenticatedRutaRouteImport.update({
   path: '/ruta',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedParadaIdRoute = AuthenticatedParadaIdRouteImport.update({
+  id: '/parada/$id',
+  path: '/parada/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRutaAdminIdRoute =
   AuthenticatedRutaAdminIdRouteImport.update({
     id: '/ruta-admin/$id',
     path: '/ruta-admin/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRutaChoferIdRoute =
+  AuthenticatedRutaChoferIdRouteImport.update({
+    id: '/ruta-chofer/$id',
+    path: '/ruta-chofer/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedRepartoFechaClienteIdRoute =
@@ -101,7 +114,9 @@ export interface FileRoutesByFullPath {
   '/entrada': typeof AuthenticatedEntradaRoute
   '/historial': typeof AuthenticatedHistorialRoute
   '/ruta': typeof AuthenticatedRutaRoute
+  '/parada/$id': typeof AuthenticatedParadaIdRoute
   '/ruta-admin/$id': typeof AuthenticatedRutaAdminIdRoute
+  '/ruta-chofer/$id': typeof AuthenticatedRutaChoferIdRoute
   '/reparto/$fecha/$clienteId': typeof AuthenticatedRepartoFechaClienteIdRoute
 }
 export interface FileRoutesByTo {
@@ -115,7 +130,9 @@ export interface FileRoutesByTo {
   '/entrada': typeof AuthenticatedEntradaRoute
   '/historial': typeof AuthenticatedHistorialRoute
   '/ruta': typeof AuthenticatedRutaRoute
+  '/parada/$id': typeof AuthenticatedParadaIdRoute
   '/ruta-admin/$id': typeof AuthenticatedRutaAdminIdRoute
+  '/ruta-chofer/$id': typeof AuthenticatedRutaChoferIdRoute
   '/reparto/$fecha/$clienteId': typeof AuthenticatedRepartoFechaClienteIdRoute
 }
 export interface FileRoutesById {
@@ -131,7 +148,9 @@ export interface FileRoutesById {
   '/_authenticated/entrada': typeof AuthenticatedEntradaRoute
   '/_authenticated/historial': typeof AuthenticatedHistorialRoute
   '/_authenticated/ruta': typeof AuthenticatedRutaRoute
+  '/_authenticated/parada/$id': typeof AuthenticatedParadaIdRoute
   '/_authenticated/ruta-admin/$id': typeof AuthenticatedRutaAdminIdRoute
+  '/_authenticated/ruta-chofer/$id': typeof AuthenticatedRutaChoferIdRoute
   '/_authenticated/reparto/$fecha/$clienteId': typeof AuthenticatedRepartoFechaClienteIdRoute
 }
 export interface FileRouteTypes {
@@ -147,7 +166,9 @@ export interface FileRouteTypes {
     | '/entrada'
     | '/historial'
     | '/ruta'
+    | '/parada/$id'
     | '/ruta-admin/$id'
+    | '/ruta-chofer/$id'
     | '/reparto/$fecha/$clienteId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -161,7 +182,9 @@ export interface FileRouteTypes {
     | '/entrada'
     | '/historial'
     | '/ruta'
+    | '/parada/$id'
     | '/ruta-admin/$id'
+    | '/ruta-chofer/$id'
     | '/reparto/$fecha/$clienteId'
   id:
     | '__root__'
@@ -176,7 +199,9 @@ export interface FileRouteTypes {
     | '/_authenticated/entrada'
     | '/_authenticated/historial'
     | '/_authenticated/ruta'
+    | '/_authenticated/parada/$id'
     | '/_authenticated/ruta-admin/$id'
+    | '/_authenticated/ruta-chofer/$id'
     | '/_authenticated/reparto/$fecha/$clienteId'
   fileRoutesById: FileRoutesById
 }
@@ -265,11 +290,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRutaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/parada/$id': {
+      id: '/_authenticated/parada/$id'
+      path: '/parada/$id'
+      fullPath: '/parada/$id'
+      preLoaderRoute: typeof AuthenticatedParadaIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/ruta-admin/$id': {
       id: '/_authenticated/ruta-admin/$id'
       path: '/ruta-admin/$id'
       fullPath: '/ruta-admin/$id'
       preLoaderRoute: typeof AuthenticatedRutaAdminIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ruta-chofer/$id': {
+      id: '/_authenticated/ruta-chofer/$id'
+      path: '/ruta-chofer/$id'
+      fullPath: '/ruta-chofer/$id'
+      preLoaderRoute: typeof AuthenticatedRutaChoferIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/reparto/$fecha/$clienteId': {
@@ -291,7 +330,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedEntradaRoute: typeof AuthenticatedEntradaRoute
   AuthenticatedHistorialRoute: typeof AuthenticatedHistorialRoute
   AuthenticatedRutaRoute: typeof AuthenticatedRutaRoute
+  AuthenticatedParadaIdRoute: typeof AuthenticatedParadaIdRoute
   AuthenticatedRutaAdminIdRoute: typeof AuthenticatedRutaAdminIdRoute
+  AuthenticatedRutaChoferIdRoute: typeof AuthenticatedRutaChoferIdRoute
   AuthenticatedRepartoFechaClienteIdRoute: typeof AuthenticatedRepartoFechaClienteIdRoute
 }
 
@@ -304,7 +345,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEntradaRoute: AuthenticatedEntradaRoute,
   AuthenticatedHistorialRoute: AuthenticatedHistorialRoute,
   AuthenticatedRutaRoute: AuthenticatedRutaRoute,
+  AuthenticatedParadaIdRoute: AuthenticatedParadaIdRoute,
   AuthenticatedRutaAdminIdRoute: AuthenticatedRutaAdminIdRoute,
+  AuthenticatedRutaChoferIdRoute: AuthenticatedRutaChoferIdRoute,
   AuthenticatedRepartoFechaClienteIdRoute:
     AuthenticatedRepartoFechaClienteIdRoute,
 }

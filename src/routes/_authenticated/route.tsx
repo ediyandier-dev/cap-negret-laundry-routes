@@ -17,6 +17,7 @@ export const Route = createFileRoute("/_authenticated")({
     const profile = await miPerfil();
     const adminPages = ['/admin', '/clientes', '/cuentas', '/crear-ruta', '/ruta-admin'];
     if (profile?.rol !== 'admin' && adminPages.some((p) => location.pathname.startsWith(p))) throw redirect({ to: '/chofer' });
+    if (location.pathname === '/ruta' || location.pathname === '/historial' || location.pathname.startsWith('/reparto/')) throw redirect({ to: profile?.rol === 'admin' ? '/admin' : '/chofer' });
     void flush();
   },
   component: () => <Outlet />,
