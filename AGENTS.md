@@ -31,6 +31,7 @@ use the editor.
 
 ## Application architecture
 - Keep assigned route, vehicle and timestamps in `rutas` and delivery/collection data in `paradas`; the old per-user daily model is deprecated.
+- Keep return departure separate from laundry arrival; route completion records arrival, stop clocks use explicit start/end timestamps, and database triggers persist route alerts so offline synchronization cannot lose them.
 - Store identity in `profiles` and permissions in `user_roles`; driver updates are restricted by database triggers in addition to RLS.
 - Import routes through the transactional `crear_ruta_csv` RPC; client creation, reuse and stop insertion must succeed together.
 - Use user-scoped local caches and a durable ordered write queue in `src/lib/offline.ts`; never discard failed writes or mix accounts.
