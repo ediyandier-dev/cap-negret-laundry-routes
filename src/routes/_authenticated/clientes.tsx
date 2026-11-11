@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DndContext, PointerSensor, KeyboardSensor, useSensor, useSensors, closestCenter } from "@dnd-kit/core";
 import { SortableContext, useSortable, verticalListSortingStrategy, arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { Plus, Search, Upload, GripVertical, Pencil, Trash2, X, Users, Power } from "lucide-react";
+import { Plus, Search, Camera, Paperclip, GripVertical, Pencil, Trash2, X, Users, Power } from "lucide-react";
 import { toast } from "sonner";
 import { CapShell } from "@/components/CapShell";
 import { Button } from "@/components/ui/button";
@@ -49,10 +49,10 @@ function ClientesPage() {
       <Button size="xl" onClick={nuevo}><Plus /> Añadir</Button>
     </div>
     <div className="relative mb-2"><Search className="absolute left-3 top-4 h-5 w-5 text-muted-foreground" /><Input value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Buscar cliente…" aria-label="Buscar cliente" className="h-14 pl-10 text-lg" /></div>
-    <div className="mb-4 flex gap-2">
+    <div className="mb-2 flex gap-2">
       <select aria-label="Filtrar por zona" value={zona} onChange={(e) => setZona(e.target.value)} className="h-12 min-w-0 flex-1 rounded-md border border-input bg-card px-3 text-base"><option value="">Todas las zonas</option>{zonas.map((z) => <option key={z}>{z}</option>)}</select>
-      <Button variant="outline" className="h-12" disabled={loading} onClick={() => setImportOpen(true)}><Upload /> Importar</Button>
     </div>
+    <Button variant="outline" className="mb-4 h-12 w-full" disabled={loading} onClick={() => setImportOpen(true)}><Camera /><Paperclip />Añadir con foto o archivo</Button>
     {loading ? <p className="py-10 text-center text-muted-foreground">Cargando…</p> : !clientes.length ? <div className="empty-state"><div className="empty-state-icon"><Users /></div><h2 className="text-xl font-bold">Tu lista está vacía</h2><p className="mt-2 text-muted-foreground">Añade tu primer cliente</p><Button size="xl" className="mt-5" onClick={nuevo}><Plus /> Nuevo cliente</Button></div> : !lista.length ? <p className="py-10 text-center text-muted-foreground">No hay clientes que coincidan.</p> :
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={({ active, over }) => {
         if (!over || active.id === over.id) return;
