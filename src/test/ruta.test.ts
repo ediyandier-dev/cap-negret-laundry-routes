@@ -9,7 +9,7 @@ describe("reglas de reparto", () => {
   });
   it("agrupa por zona respetando el orden de ruta", () => {
     const rows = [{ id: "c", zona: "Norte", orden: 3 }, { id: "b", zona: "Sur", orden: 2 }, { id: "a", zona: "Norte", orden: 1 }] as Cliente[];
-    expect(agruparPorZona(rows).map(([z, cs]) => [z, cs.map((c) => c.id)])).toEqual([["Norte", ["a", "c"]], ["Sur", ["b"]]);
+    expect(agruparPorZona(rows).map(([z, cs]) => [z, cs.map((c) => c.id)])).toEqual([["Norte", ["a", "c"]], ["Sur", ["b"]]]);
   });
   it("la ruta vacía no genera clientes y los totales son cero", () => {
     expect(agruparPorZona([])).toEqual([]);
