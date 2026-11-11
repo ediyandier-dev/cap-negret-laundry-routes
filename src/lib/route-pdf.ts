@@ -53,7 +53,7 @@ export async function leerRutaPdf(file: File): Promise<FilaRuta[]> {
   const items: PdfItem[] = [];
   for (let p = 1; p <= pdf.numPages; p++) {
     const content = await (await pdf.getPage(p)).getTextContent();
-    for (const it of content.items) if ('str' in it) items.push({ str: it.str, x: it.transform[4], y: it.transform[5], page: p });
+    for (const it of content.items) if ('str' in it) items.push({ str: it.str, x: Number(it.transform[4]), y: Number(it.transform[5]), page: p });
   }
   if (!items.some((i) => i.str.trim())) throw new Error('Este PDF es una imagen escaneada; necesito un PDF con texto');
   return parseRutaPdfItems(items);
