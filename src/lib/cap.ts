@@ -52,4 +52,12 @@ export function guardarEstado(r: Ruta, patch: Partial<Pick<Ruta,'estado'|'hora_s
   const next={...r,...patch};
   cacheSet('rutas', cacheGet<Ruta[]>('rutas',[]).map((x)=>x.id===r.id?next:x));
   enqueue({kind:'update',table:'rutas',rowId:r.id,row:patch});return next;
+}export type Vehiculo = Database['public']['Tables']['vehiculos']['Row'];
+export async function vehiculos(): Promise<Vehiculo[]> {
+  if (!navigator.onLine) return cacheGet<Vehiculo[]>('vehiculos', []);
+  const { data, error } = await supabase.from('vehiculos').select('*').order('matricula');
+  if (error) throw error; cacheSet('vehiculos', data); return data ?? [];
 }
+export const nombreVehiculo = (v: Pick<Vehiculo, 'tipo' | 'matricula'>) => `${v.tipo === 'camion' ? 'Camión' : 'Furgoneta'} · ${v.matricula}`;
+/** Vehicle a driver normally uses (first active one assigned to them). */
+export const vehiculoHabitual = (vs: Vehiculo[], choferId: string) => vs.find((v) => v.activo && v.chofer_id === choferId);

@@ -10,18 +10,19 @@ import { CapShell } from '@/components/CapShell';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { metadata, usuarios } from '@/lib/cap';
+import { metadata, usuarios, vehiculos, vehiculoHabitual, nombreVehiculo } from '@/lib/cap';
 import { getClientes, hoy } from '@/lib/data';
 import { supabase } from '@/integrations/supabase/client';
 import { leerRutaPdf } from '@/lib/route-pdf';
 import { ordenarPorEntrega } from '@/lib/delivery-order';
 import { parseRutaCsv, normalizarCliente, type FilaRuta } from '@/lib/route-csv';
 const usersQuery = queryOptions({ queryKey: ['cuentas'], queryFn: usuarios });
+const vehiclesQuery = queryOptions({ queryKey: ['vehiculos'], queryFn: vehiculos });
 const clientsQuery = queryOptions({ queryKey: ['clientes'], queryFn: getClientes });
-export const Route = createFileRoute('/_authenticated/crear-ruta')({ validateSearch: (s: Record<string,unknown>): { importar?: boolean } => s['importar'] ? { importar: true } : {}, head: () => metadata('Crear ruta','Prepara e importa rutas de reparto en borrador.'), loader: async ({ context }) => { await Promise.all([context.queryClient.ensureQueryData(usersQuery), context.queryClient.ensureQueryData(clientsQuery)]); }, component: CrearRutaPage });
+export const Route = createFileRoute('/_authenticated/crear-ruta')({ validateSearch: (s: Record<string,unknown>): { importar?: boolean } => s['importar'] ? { importar: true } : {}, head: () => metadata('Crear ruta','Prepara e importa rutas de reparto en borrador.'), loader: async ({ context }) => { await Promise.all([context.queryClient.ensureQueryData(usersQuery), context.queryClient.ensureQueryData(clientsQuery), context.queryClient.ensureQueryData(vehiclesQuery)]); }, component: CrearRutaPage });
 function CrearRutaPage() {
   const { importar } = Route.useSearch(); const navigate = useNavigate(); const qc = useQueryClient();
-  const { data: people } = useSuspenseQuery(usersQuery); const { data: clients } = useSuspenseQuery(clientsQuery);
+  const { data: people } = useSuspenseQuery(usersQuery); const { data: clients } = useSuspenseQuery(clientsQuery); const { data: vehicles } = useSuspenseQuery(vehiclesQuery);
   const [fecha, setFecha] = useState(hoy()); const [chofer, setChofer] = useState(''); const [matricula, setMatricula] = useState('');
   const [rows, setRows] = useState<(FilaRuta & { key: string })[]>([]); const [zona, setZona] = useState(''); const [busy, setBusy] = useState(false);
   const [csvText, setCsvText] = useState('');
@@ -41,7 +42,7 @@ function CrearRutaPage() {
       await qc.invalidateQueries(); toast.success('Ruta guardada en borrador'); navigate({ to: '/ruta-admin/$id', params: { id: routeId } });
     } catch (e) { toast.error((e as Error).message); } finally { setBusy(false); }
   }
-  return <CapShell title={importar ? 'Importar ruta desde CSV' : 'Crear ruta'}><div className="space-y-4"><div className="grid gap-3 sm:grid-cols-2"><label className="block font-bold">Fecha<Input type="date" required value={fecha} onChange={(e) => setFecha(e.target.value)} className="mt-1 h-12" /></label><label className="block font-bold">Chófer<select aria-label="Chófer" value={chofer} onChange={(e) => setChofer(e.target.value)} className="mt-1 h-12 w-full rounded-md border border-input bg-card px-3"><option value="">Seleccionar chófer</option>{people.filter((u) => u.rol === 'chofer').map((u) => <option key={u.id} value={u.id}>{u.nombre.trim() || 'Sin nombre'}</option>)}</select></label></div><label className="block font-bold">Matrícula<Input value={matricula} onChange={(e) => setMatricula(e.target.value.toUpperCase())} className="mt-1 h-12" /></label>
+  return <CapShell title={importar ? 'Importar ruta desde CSV' : 'Crear ruta'}><div className="space-y-4"><div className="grid gap-3 sm:grid-cols-2"><label className="block font-bold">Fecha<Input type="date" required value={fecha} onChange={(e) => setFecha(e.target.value)} className="mt-1 h-12" /></label><label className="block font-bold">Chófer<select aria-label="Chófer" value={chofer} onChange={(e) => { setChofer(e.target.value); const v = vehiculoHabitual(vehicles, e.target.value); if (v) setMatricula(v.matricula); }} className="mt-1 h-12 w-full rounded-md border border-input bg-card px-3"><option value="">Seleccionar chófer</option>{people.filter((u) => u.rol === 'chofer').map((u) => <option key={u.id} value={u.id}>{u.nombre.trim() || 'Sin nombre'}</option>)}</select></label></div><label className="block font-bold">Vehículo<select aria-label="Vehículo" value={matricula} onChange={(e) => setMatricula(e.target.value)} className="mt-1 h-12 w-full rounded-md border border-input bg-card px-3"><option value="">Seleccionar vehículo</option>{vehicles.filter((v) => v.activo).map((v) => <option key={v.id} value={v.matricula}>{nombreVehiculo(v)}</option>)}</select></label>
     <Button variant="outline" size="xl" className="w-full" asChild><label><Upload />Importar ruta desde CSV<input type="file" accept=".csv,text/csv" className="hidden" onChange={async (e) => { const file = e.target.files?.[0]; if (!file) return; try { previewCsv(await file.text()); } catch (err) { toast.error((err as Error).message); } e.target.value = ''; }} /></label></Button>
     <Button variant="outline" size="xl" className="w-full" asChild><label><FileText />Importar ruta desde PDF<input type="file" accept=".pdf,application/pdf" className="hidden" onChange={async (e) => { const file = e.target.files?.[0]; e.target.value = ''; if (!file) return; try { const filas = await leerRutaPdf(file); setRows(ordenarPorEntrega(filas.map((r) => ({ ...r, key: crypto.randomUUID() })), clients)); toast.success('PDF cargado para revisión'); } catch (err) { toast.error((err as Error).message); } }} /></label></Button>
     <div className="space-y-3"><label className="block font-bold" htmlFor="csv-content">Pegar contenido CSV</label><Textarea id="csv-content" value={csvText} onChange={(e) => setCsvText(e.target.value)} rows={6} className="min-h-36 font-mono text-sm" spellCheck={false} /><Button variant="outline" size="xl" className="w-full" disabled={!csvText.trim()} onClick={() => previewCsv(csvText)}><ClipboardPaste />Vista previa del CSV</Button></div>
