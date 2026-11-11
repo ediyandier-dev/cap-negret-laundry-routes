@@ -1,7 +1,7 @@
 import { normalizarCliente } from './route-csv';
 
 type Ordered = { cliente: string; orden: number };
-type Learned = { nombre: string; orden_entrega: number | null };
+type Learned = { nombre: string; orden_entrega?: number | null };
 
 /** Sort rows by each client's last recorded delivery order; unknown clients keep their place at the end. */
 export function ordenarPorEntrega<T extends Ordered>(rows: T[], clientes: Learned[]): T[] {
