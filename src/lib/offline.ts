@@ -1,10 +1,11 @@
 // Local-first store: reads come from cache when offline, writes are queued and synced later.
 import { supabase } from "@/integrations/supabase/client";
 
-type Table = "clientes" | "repartos" | "jornadas" | "fotos";
+type Table = "clientes" | "repartos" | "jornadas" | "fotos" | "rutas" | "paradas";
 export type Op =
   | { id: string; kind: "upsert"; table: Table; row: Record<string, unknown>; onConflict?: string }
   | { id: string; kind: "delete"; table: Table; rowId: string }
+  | { id: string; kind: "update"; table: Table; rowId: string; row: Record<string, unknown> }
   | { id: string; kind: "photo"; path: string; dataUrl: string; foto: Record<string, unknown> };
 
 let owner = "";
@@ -68,9 +69,14 @@ let flushing = false;
 export async function flush(): Promise<void> {
   if (!isBrowser() || flushing || !navigator.onLine || !owner) return;
   flushing = true;
+  const syncOwner = owner;
+  const syncKey = queueKey();
   try {
     let q = getQueue();
     while (q.length) {
+      if (owner !== syncOwner) break;
+      const { data: session } = await supabase.auth.getSession();
+      if (session.session?.user.id !== syncOwner) break;
       const op = q[0];
       if (!op) break;
       let error: unknown = null;
@@ -78,6 +84,8 @@ export async function flush(): Promise<void> {
         ({ error } = await supabase
           .from(op.table)
           .upsert(op.row as never, op.onConflict ? { onConflict: op.onConflict } : undefined));
+      } else if (op.kind === "update") {
+        ({ error } = await supabase.from(op.table).update(op.row as never).eq('id', op.rowId));
       } else if (op.kind === "delete") {
         ({ error } = await supabase.from(op.table).delete().eq("id", op.rowId));
       } else {
@@ -85,14 +93,19 @@ export async function flush(): Promise<void> {
           .from("fotos")
           .upload(op.path, dataUrlToBlob(op.dataUrl), { upsert: true, contentType: "image/jpeg" });
         error = up.error;
-        if (!error) ({ error } = await supabase.from("fotos").upsert(op.foto as never));
+        if (!error) ({ error } = await supabase.from("fotos").upsert(op.foto as never, { onConflict: 'id', ignoreDuplicates: true }));
       }
       if (error) {
         console.warn("Sync error", error);
         // Never discard unsynchronised work, including validation failures.
         break;
       }
-      q = getQueue().slice(1);
+      if (owner !== syncOwner) {
+        const oldQueue = JSON.parse(localStorage.getItem(syncKey) || '[]') as Op[];
+        localStorage.setItem(syncKey, JSON.stringify(oldQueue.filter((x) => x.id !== op.id)));
+        break;
+      }
+      q = getQueue().filter((x) => x.id !== op.id);
       setQueue(q);
     }
   } finally {

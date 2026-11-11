@@ -10,9 +10,9 @@ export const Route = createFileRoute("/auth")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Entrar · Reparto Lavandería" },
+      { title: "Entrar · Cap Negret Reparto" },
       { name: "description", content: "Accede a tu ruta de reparto." },
-      { property: "og:title", content: "Entrar · Reparto Lavandería" },
+      { property: "og:title", content: "Entrar · Cap Negret Reparto" },
       { property: "og:description", content: "Accede a tu ruta de reparto." },
     ],
   }),
@@ -22,6 +22,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const navigate = useNavigate();
   const [modo, setModo] = useState<"entrar" | "registro">("entrar");
+  const [apartado, setApartado] = useState<"chofer" | "admin">("chofer");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -33,7 +34,7 @@ function AuthPage() {
       if (modo === "entrar") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/ruta", replace: true });
+        navigate({ to: "/entrada", replace: true });
       } else {
         const { error } = await supabase.auth.signUp({
           email,
@@ -54,9 +55,10 @@ function AuthPage() {
   return (
     <div className="flex min-h-screen flex-col bg-header px-6 py-10 text-header-foreground">
       <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-center text-center">
-        <img src="/icon-512.png" width={112} height={112} alt="Vehículo rojo y blanco de Reparto Lavandería" className="rounded-lg" />
-        <h1 className="mt-5 text-3xl font-black">Reparto Lavandería</h1>
-        <p className="mt-1 opacity-80">{modo === "entrar" ? "Entra para ver tu ruta" : "Crea tu cuenta de chófer"}</p>
+        <img src="/icon-512.png" width={112} height={112} alt="Vehículo rojo y blanco de Cap Negret Reparto" className="rounded-lg" />
+        <h1 className="mt-5 text-3xl font-black">Cap Negret Reparto</h1>
+        <p className="mt-1 opacity-80">{apartado === "chofer" ? "Acceso de chófer" : "Acceso de administración"}</p>
+        <div className="mt-4 grid w-full grid-cols-2 gap-2"><Button type="button" variant={apartado === "chofer" ? "default" : "header"} className="h-12" onClick={() => setApartado("chofer")}>Chófer</Button><Button type="button" variant={apartado === "admin" ? "default" : "header"} className="h-12" onClick={() => setApartado("admin")}>Administrador</Button></div>
       </div>
       <form onSubmit={submit} className="mx-auto mt-8 w-full max-w-sm space-y-4 rounded-2xl bg-card p-5 text-card-foreground">
         <div className="space-y-2">

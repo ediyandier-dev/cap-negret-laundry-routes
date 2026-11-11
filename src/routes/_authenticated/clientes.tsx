@@ -6,7 +6,7 @@ import { CSS } from "@dnd-kit/utilities";
 import Papa from "papaparse";
 import { Plus, Search, Upload, GripVertical, Pencil, Trash2, X, Users, Power } from "lucide-react";
 import { toast } from "sonner";
-import { AppShell } from "@/components/AppShell";
+import { CapShell } from "@/components/CapShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,9 +15,9 @@ import { esSi } from "@/lib/ruta";
 
 export const Route = createFileRoute("/_authenticated/clientes")({
   head: () => ({ meta: [
-    { title: "Clientes · Reparto Lavandería" },
+    { title: "Clientes · Cap Negret Reparto" },
     { name: "description", content: "Gestiona los clientes y el orden de tu ruta de lavandería." },
-    { property: "og:title", content: "Clientes · Reparto Lavandería" },
+    { property: "og:title", content: "Clientes · Cap Negret Reparto" },
     { property: "og:description", content: "Gestiona los clientes y el orden de tu ruta de lavandería." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
@@ -54,7 +54,7 @@ function ClientesPage() {
     if (!confirm(`¿Importar ${cs.length} clientes nuevos?`)) return;
     saveClientesBulk(cs); setClientes((p) => [...p, ...cs]); toast.success(`${cs.length} clientes importados`);
   }
-  return <AppShell title="Clientes">
+  return <CapShell title="Clientes">
     <div className="mb-4 flex items-center justify-between gap-3">
       <div><h1 className="text-2xl font-black">Mis clientes</h1><p className="text-sm text-muted-foreground">{clientes.filter((c) => c.activo).length} activos · {clientes.length} en total</p></div>
       <Button size="xl" onClick={nuevo}><Plus /> Añadir</Button>
@@ -76,7 +76,7 @@ function ClientesPage() {
         deleteCliente(c.id); setClientes((p) => p.filter((x) => x.id !== c.id)); toast.success("Cliente borrado");
       }} />)}</div></SortableContext></DndContext>}
     {edit && <ClienteForm value={edit} onSave={guardar} close={() => setEdit(null)} zonas={zonas} />}
-  </AppShell>;
+  </CapShell>;
 }
 
 function ClienteFila({ c, editar, activar, borrar }: { c: Cliente; editar: () => void; activar: () => void; borrar: () => void }) {

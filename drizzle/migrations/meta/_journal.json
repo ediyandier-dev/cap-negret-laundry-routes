@@ -8,6 +8,20 @@
       "when": 1794233862380,
       "tag": "0000_reparto_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794416076923,
+      "tag": "0001_cap_negret_roles_rutas_paradas",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794416284960,
+      "tag": "0002_atomic_route_creation_and_permissions",
+      "breakpoints": true
     }
   ]
 }

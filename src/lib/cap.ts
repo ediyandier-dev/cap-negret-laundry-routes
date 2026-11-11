@@ -1,0 +1,48 @@
+import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
+import { cacheGet, cacheSet, enqueue, getQueue } from "./offline";
+export type Ruta = Database['public']['Tables']['rutas']['Row'];
+export type Parada = Database['public']['Tables']['paradas']['Row'];
+export type Usuario = { id: string; nombre: string; email: string; rol: 'admin' | 'chofer' };
+export async function miPerfil(): Promise<Usuario | null> {
+  const { data: session } = await supabase.auth.getSession();
+  const id = session.session?.user.id;
+  if (!id) return null;
+  if (!navigator.onLine) return cacheGet<Usuario | null>('perfil', null);
+  const { data, error } = await supabase.from('usuarios').select('*').eq('id', id).maybeSingle();
+  if (error) throw error;
+  const user = data as Usuario | null;
+  cacheSet('perfil', user); return user;
+}
+export async function usuarios(): Promise<Usuario[]> {
+  const { data, error } = await supabase.from('usuarios').select('*').order('nombre');
+  if (error) throw error; return (data ?? []) as Usuario[];
+}
+export async function rutas(): Promise<Ruta[]> {
+  if (!navigator.onLine || getQueue().some((o) => o.kind === 'update' && o.table === 'rutas')) return cacheGet<Ruta[]>('rutas', []);
+  const { data, error } = await supabase.from('rutas').select('*').order('fecha', { ascending: false });
+  if (error) throw error; cacheSet('rutas', data); return data ?? [];
+}
+export async function paradas(id: string): Promise<Parada[]> {
+  if (!navigator.onLine || getQueue().some((o) => o.kind === 'update' && o.table === 'paradas')) return cacheGet<Parada[]>('paradas:'+id, []);
+  const { data, error } = await supabase.from('paradas').select('*').eq('ruta_id', id).order('orden');
+  if (error) throw error; cacheSet('paradas:'+id, data); return data ?? [];
+}
+export const metadata = (title: string, description: string) => ({ meta: [
+  { title: `${title} · Cap Negret Reparto` }, { name: 'description', content: description },
+  { property: 'og:title', content: `${title} · Cap Negret Reparto` }, { property: 'og:description', content: description },
+  { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
+] });
+
+export function guardarRecogida(p: Parada, patch: Partial<Pick<Parada,'recogida'|'entran_carros'|'entran_sacas'|'observaciones'|'completada'|'hora_completada'>>) {
+  const next = { ...p, ...patch };
+  const rows = cacheGet<Parada[]>('paradas:'+p.ruta_id, []);
+  cacheSet('paradas:'+p.ruta_id, rows.map((r) => r.id === p.id ? next : r));
+  enqueue({ kind: 'update', table: 'paradas', rowId: p.id, row: patch });
+  return next;
+}
+export function guardarEstado(r: Ruta, patch: Partial<Pick<Ruta,'estado'|'hora_salida'|'hora_llegada'>>) {
+  const next={...r,...patch};
+  cacheSet('rutas', cacheGet<Ruta[]>('rutas',[]).map((x)=>x.id===r.id?next:x));
+  enqueue({kind:'update',table:'rutas',rowId:r.id,row:patch});return next;
+}

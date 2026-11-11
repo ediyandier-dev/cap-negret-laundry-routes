@@ -25,6 +25,7 @@ export type Database = {
           nombre: string
           notas: string | null
           orden: number
+          pago_contado: boolean
           papel: boolean
           tiene_llaves: boolean
           user_id: string
@@ -40,6 +41,7 @@ export type Database = {
           nombre: string
           notas?: string | null
           orden?: number
+          pago_contado?: boolean
           papel?: boolean
           tiene_llaves?: boolean
           user_id?: string
@@ -55,6 +57,7 @@ export type Database = {
           nombre?: string
           notas?: string | null
           orden?: number
+          pago_contado?: boolean
           papel?: boolean
           tiene_llaves?: boolean
           user_id?: string
@@ -66,7 +69,8 @@ export type Database = {
         Row: {
           fecha_hora: string
           id: string
-          reparto_id: string
+          parada_id: string | null
+          reparto_id: string | null
           tipo: string
           url: string
           user_id: string
@@ -74,7 +78,8 @@ export type Database = {
         Insert: {
           fecha_hora?: string
           id?: string
-          reparto_id: string
+          parada_id?: string | null
+          reparto_id?: string | null
           tipo: string
           url: string
           user_id?: string
@@ -82,12 +87,20 @@ export type Database = {
         Update: {
           fecha_hora?: string
           id?: string
-          reparto_id?: string
+          parada_id?: string | null
+          reparto_id?: string | null
           tipo?: string
           url?: string
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "fotos_parada_id_fkey"
+            columns: ["parada_id"]
+            isOneToOne: false
+            referencedRelation: "paradas"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "fotos_reparto_id_fkey"
             columns: ["reparto_id"]
@@ -124,6 +137,111 @@ export type Database = {
           id?: string
           matricula?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      paradas: {
+        Row: {
+          cliente_id: string
+          cliente_nombre: string
+          codigo_acceso: string | null
+          completada: boolean
+          entran_carros: number
+          entran_sacas: number
+          hora_apertura: string | null
+          hora_completada: string | null
+          hora_recogida: string | null
+          id: string
+          notas_admin: string
+          observaciones: string
+          orden: number
+          pago_contado: boolean
+          papel: boolean
+          recogida: boolean
+          ruta_id: string
+          salen_carros: number
+          salen_sacas: number
+          tiene_llaves: boolean
+          zona: string
+        }
+        Insert: {
+          cliente_id: string
+          cliente_nombre?: string
+          codigo_acceso?: string | null
+          completada?: boolean
+          entran_carros?: number
+          entran_sacas?: number
+          hora_apertura?: string | null
+          hora_completada?: string | null
+          hora_recogida?: string | null
+          id?: string
+          notas_admin?: string
+          observaciones?: string
+          orden?: number
+          pago_contado?: boolean
+          papel?: boolean
+          recogida?: boolean
+          ruta_id: string
+          salen_carros?: number
+          salen_sacas?: number
+          tiene_llaves?: boolean
+          zona?: string
+        }
+        Update: {
+          cliente_id?: string
+          cliente_nombre?: string
+          codigo_acceso?: string | null
+          completada?: boolean
+          entran_carros?: number
+          entran_sacas?: number
+          hora_apertura?: string | null
+          hora_completada?: string | null
+          hora_recogida?: string | null
+          id?: string
+          notas_admin?: string
+          observaciones?: string
+          orden?: number
+          pago_contado?: boolean
+          papel?: boolean
+          recogida?: boolean
+          ruta_id?: string
+          salen_carros?: number
+          salen_sacas?: number
+          tiene_llaves?: boolean
+          zona?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paradas_cliente_id_fkey"
+            columns: ["cliente_id"]
+            isOneToOne: false
+            referencedRelation: "clientes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paradas_ruta_id_fkey"
+            columns: ["ruta_id"]
+            isOneToOne: false
+            referencedRelation: "rutas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          email: string
+          id: string
+          nombre: string
+        }
+        Insert: {
+          email?: string
+          id: string
+          nombre?: string
+        }
+        Update: {
+          email?: string
+          id?: string
+          nombre?: string
         }
         Relationships: []
       }
@@ -183,15 +301,107 @@ export type Database = {
           },
         ]
       }
+      rutas: {
+        Row: {
+          chofer_id: string
+          created_at: string
+          created_by: string
+          estado: string
+          fecha: string
+          hora_llegada: string | null
+          hora_salida: string | null
+          id: string
+          matricula: string
+        }
+        Insert: {
+          chofer_id: string
+          created_at?: string
+          created_by?: string
+          estado?: string
+          fecha: string
+          hora_llegada?: string | null
+          hora_salida?: string | null
+          id?: string
+          matricula?: string
+        }
+        Update: {
+          chofer_id?: string
+          created_at?: string
+          created_by?: string
+          estado?: string
+          fecha?: string
+          hora_llegada?: string | null
+          hora_salida?: string | null
+          id?: string
+          matricula?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rutas_chofer_id_fkey"
+            columns: ["chofer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rutas_chofer_id_fkey"
+            columns: ["chofer_id"]
+            isOneToOne: false
+            referencedRelation: "usuarios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      usuarios: {
+        Row: {
+          email: string | null
+          id: string | null
+          nombre: string | null
+          rol: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
-      [_ in never]: never
+      crear_ruta_csv: {
+        Args: {
+          _chofer: string
+          _fecha: string
+          _filas: Json
+          _matricula: string
+        }
+        Returns: string
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "chofer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -318,6 +528,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "chofer"],
+    },
   },
 } as const
