@@ -45,7 +45,7 @@ export const metadata = (title: string, description: string) => ({ meta: [
   { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
 ] });
 
-export function guardarRecogida(p: Parada, patch: Partial<Pick<Parada,'recogida'|'entran_carros'|'entran_sacas'|'salen_carros'|'salen_sacas'|'observaciones'|'completada'|'hora_completada'|'hora_inicio'>>) {
+export function guardarRecogida(p: Parada, patch: Partial<Pick<Parada,'recogida'|'entran_carros'|'entran_sacas'|'salen_carros'|'salen_sacas'|'observaciones'|'completada'|'hora_completada'|'hora_inicio'|'carros_cargados'|'sacas_cargadas'>>) {
   const next = { ...p, ...patch };
   const rows = cacheGet<Parada[]>('paradas:'+p.ruta_id, []);
   cacheSet('paradas:'+p.ruta_id, rows.map((r) => r.id === p.id ? next : r));

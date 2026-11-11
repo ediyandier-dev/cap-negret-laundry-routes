@@ -40,3 +40,4 @@ use the editor.
 - Generate the offline worker with vite-plugin-pwa and register solely through the preview-safe wrapper; previews must never acquire an app-shell worker.
 
 - Keep photo/document import in the administrator home dialog using the shared route editor; extract files in an authenticated, admin-checked server function and never save before review.
+- Store vehicle loading checks separately on stops and use the existing ordered offline queue, so loading never marks a delivery complete.
