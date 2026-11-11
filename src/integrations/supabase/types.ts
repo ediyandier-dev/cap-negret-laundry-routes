@@ -383,6 +383,15 @@ export type Database = {
       }
     }
     Functions: {
+      crear_ruta_csv: {
+        Args: {
+          _chofer: string
+          _fecha: string
+          _filas: Json
+          _matricula: string
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
