@@ -38,3 +38,5 @@ use the editor.
 - Keep private screens under the authenticated layout and enforce ownership through database RLS; offline cached sessions only grant local UI access.
 - Driver navigation follows the current driver section, not the account's admin role; the driver list and detail always scope to the signed-in assignee, while admin navigation is explicitly separate.
 - Generate the offline worker with vite-plugin-pwa and register solely through the preview-safe wrapper; previews must never acquire an app-shell worker.
+
+- Keep photo/document import in the administrator home dialog using the shared route editor; extract files in an authenticated, admin-checked server function and never save before review.
