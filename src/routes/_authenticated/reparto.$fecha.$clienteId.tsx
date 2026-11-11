@@ -37,7 +37,7 @@ function DetallePage() {
   const [fotos, setFotos] = useState<Foto[]>([]);
   const [verFoto, setVerFoto] = useState<string | null>(null);
   const saved = useRef(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     void (async () => {

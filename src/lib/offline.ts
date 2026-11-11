@@ -41,7 +41,8 @@ function setQueue(q: Op[]) {
   window.dispatchEvent(new CustomEvent("rl:queue", { detail: q.length }));
 }
 
-export function enqueue(op: Omit<Op, "id">) {
+type PendingOp = Op extends infer O ? O extends Op ? Omit<O, "id"> : never : never;
+export function enqueue(op: PendingOp) {
   const q = getQueue();
   q.push({ ...op, id: crypto.randomUUID() } as Op);
   setQueue(q);
@@ -50,6 +51,7 @@ export function enqueue(op: Omit<Op, "id">) {
 
 function dataUrlToBlob(dataUrl: string) {
   const [meta, b64] = dataUrl.split(",");
+  if (!meta || !b64) throw new Error("Foto no válida");
   const mime = meta.match(/:(.*?);/)?.[1] ?? "image/jpeg";
   const bin = atob(b64);
   const arr = new Uint8Array(bin.length);
@@ -65,6 +67,7 @@ export async function flush(): Promise<void> {
     let q = getQueue();
     while (q.length) {
       const op = q[0];
+      if (!op) break;
       let error: unknown = null;
       if (op.kind === "upsert") {
         ({ error } = await supabase
@@ -81,9 +84,8 @@ export async function flush(): Promise<void> {
       }
       if (error) {
         console.warn("Sync error", error);
-        // network-type failure: stop and retry later; data errors: drop to avoid blocking the queue
-        const msg = String((error as { message?: string }).message ?? "");
-        if (/fetch|network|Failed/i.test(msg) || !navigator.onLine) break;
+        // Never discard unsynchronised work, including validation failures.
+        break;
       }
       q = getQueue().slice(1);
       setQueue(q);
