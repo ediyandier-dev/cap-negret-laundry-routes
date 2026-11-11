@@ -16,5 +16,22 @@ export function exportarInforme(fecha: string, clientes: Cliente[], repartos: Re
   const t = totales(repartos);
   autoTable(doc, { startY: 37, theme: "grid", head: [["Zona", "H.Ap.", "H.Re.", "Cliente", "Pa", "Ll", "Cód.Ac.", "R", "SC", "SS", "CE", "SE"]], body: rows, foot: [["TOTALES", "", "", "", "", "", "", "", t.sc, t.ss, t.ce, t.se]],
     styles: { fontSize: 9, textColor: 0, lineColor: 0, lineWidth: 0.2, cellPadding: 2.5 }, headStyles: { fillColor: 255, textColor: 0, fontStyle: "bold" }, footStyles: { fillColor: 255, textColor: 0, fontStyle: "bold" }, columnStyles: { 3: { cellWidth: 56 } }, margin: { left: 14, right: 14 } });
-  doc.save(`reparto-${fecha}.pdf`);
+  return deliverFile(doc.output("blob"), `reparto-${fecha}.pdf`);
+}
+
+function downloadBlob(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+
+async function deliverFile(blob: Blob, filename: string) {
+  const file = new File([blob], filename, { type: "application/pdf" });
+  if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: filename }); return; }
+    catch (e) { if ((e as DOMException).name === "AbortError") return; }
+  }
+  downloadBlob(blob, filename);
 }
