@@ -2,6 +2,9 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { fmtCantidad } from '@/lib/cantidad';
 import { loadingSummary } from '@/lib/loading';
 import type { Parada } from '@/lib/cap';
+import { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export function LoadingChecklist({ stops, disabled, onChange }: {
   stops: Parada[];
@@ -9,19 +12,26 @@ export function LoadingChecklist({ stops, disabled, onChange }: {
   onChange: (stop: Parada, patch: { carros_cargados?: boolean; sacas_cargadas?: boolean }) => void;
 }) {
   const total = loadingSummary(stops);
-  return <section className="mb-6 border-b border-border pb-4">
-    <h2 className="mb-2 text-xl font-bold">Carga del vehículo</h2>
-    <p className="mb-3 font-bold text-primary">Cargados: {fmtCantidad(total.carrosCargados)} / {fmtCantidad(total.carros)} carros · {fmtCantidad(total.sacasCargadas)} / {fmtCantidad(total.sacas)} sacas</p>
-    <div className="space-y-2">{stops.filter(p => p.salen_carros > 0 || p.salen_sacas > 0).map(p => <div key={p.id} className="rounded-lg border border-border bg-card p-3">
-      <h3 className="break-words font-bold">{p.cliente_nombre}</h3>
-      <div className="mt-1 flex flex-wrap gap-x-4">{([
+  const [open, setOpen] = useState(true);
+  return <section className="mb-3 border-b border-border pb-2">
+    <div className="flex items-center justify-between gap-2">
+      <h2 className="text-lg font-bold">Carga del vehículo</h2>
+      <Button variant="ghost" size="icon" aria-label={open ? 'Ocultar carga' : 'Mostrar carga'} aria-expanded={open} aria-controls="vehicle-loading-list" onClick={() => setOpen(!open)}>{open ? <ChevronUp /> : <ChevronDown />}</Button>
+    </div>
+    <p className="mb-2 text-sm font-bold text-primary">Cargados: {fmtCantidad(total.carrosCargados)}/{fmtCantidad(total.carros)} carros · {fmtCantidad(total.sacasCargadas)}/{fmtCantidad(total.sacas)} sacas</p>
+    {open && <div id="vehicle-loading-list" className="max-h-64 overflow-y-auto overscroll-contain">
+    <div className="grid grid-cols-[minmax(0,1fr)_4.5rem_4.5rem] border-b border-border text-center text-xs font-bold text-muted-foreground"><span className="text-left">Cliente</span><span>Carros</span><span>Sacas</span></div>
+    <div className="divide-y divide-border">{stops.filter(p => p.salen_carros > 0 || p.salen_sacas > 0).map(p => <div key={p.id} className="grid grid-cols-[minmax(0,1fr)_4.5rem_4.5rem] items-center">
+      <h3 className="break-words py-2 pr-2 text-sm font-bold">{p.cliente_nombre}</h3>
+      {([
         ['carros_cargados', p.salen_carros, 'carros'],
         ['sacas_cargadas', p.salen_sacas, 'sacas'],
-      ] as const).filter(([, amount]) => amount > 0).map(([field, amount, label]) => <label key={field} className="flex min-h-12 cursor-pointer items-center gap-3">
+      ] as const).map(([field, amount, label]) => amount > 0 ? <label key={field} className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 text-sm">
         <Checkbox className="h-6 w-6" checked={Boolean(p[field])} disabled={disabled} aria-label={`${p.cliente_nombre}: ${label} cargados`} onCheckedChange={checked => onChange(p, { [field]: checked === true })} />
-        <span>{fmtCantidad(amount)} {label}</span>
-      </label>)}</div>
+        <span>{fmtCantidad(amount)}</span>
+      </label> : <span key={field} className="text-center text-sm text-muted-foreground">—</span>)}
     </div>)}</div>
     {total.carros === 0 && total.sacas === 0 && <p className="text-sm text-muted-foreground">Sin carros ni sacas para cargar</p>}
+    </div>}
   </section>;
 }
