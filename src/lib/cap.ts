@@ -2,6 +2,10 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { cacheGet, cacheSet, enqueue, getQueue } from "./offline";
 import { driverRoutes } from './driver-access';
+const Q = ['salen_carros','salen_sacas','entran_carros','entran_sacas'] as const;
+/** Exposes the quarter-precision columns under the usual names. */
+const conCuartos = (p: Parada): Parada => ({ ...p, salen_carros: Number(p.salen_carros_n), salen_sacas: Number(p.salen_sacas_n), entran_carros: Number(p.entran_carros_n), entran_sacas: Number(p.entran_sacas_n) });
+export const aColumnas = (patch: Record<string, unknown>) => Object.fromEntries(Object.entries(patch).map(([k, v]) => [(Q as readonly string[]).includes(k) ? k + '_n' : k, v]));
 export type Ruta = Database['public']['Tables']['rutas']['Row'];
 export type Parada = Database['public']['Tables']['paradas']['Row'];
 export type Usuario = { id: string; nombre: string; email: string; rol: 'admin' | 'chofer' };
@@ -27,7 +31,7 @@ export async function rutas(): Promise<Ruta[]> {
 export async function paradas(id: string): Promise<Parada[]> {
   if (!navigator.onLine || getQueue().some((o) => o.kind === 'update' && o.table === 'paradas')) return cacheGet<Parada[]>('paradas:'+id, []);
   const { data, error } = await supabase.from('paradas').select('*').eq('ruta_id', id).order('orden');
-  if (error) throw error; cacheSet('paradas:'+id, data); return data ?? [];
+  if (error) throw error; const rows = (data ?? []).map(conCuartos); cacheSet('paradas:'+id, rows); return rows;
 }
 export async function misRutas(): Promise<Ruta[]> {
   const { data } = await supabase.auth.getSession();
@@ -45,7 +49,7 @@ export function guardarRecogida(p: Parada, patch: Partial<Pick<Parada,'recogida'
   const next = { ...p, ...patch };
   const rows = cacheGet<Parada[]>('paradas:'+p.ruta_id, []);
   cacheSet('paradas:'+p.ruta_id, rows.map((r) => r.id === p.id ? next : r));
-  enqueue({ kind: 'update', table: 'paradas', rowId: p.id, row: patch });
+  enqueue({ kind: 'update', table: 'paradas', rowId: p.id, row: aColumnas(patch) });
   return next;
 }
 export function guardarEstado(r: Ruta, patch: Partial<Pick<Ruta,'estado'|'hora_salida'|'hora_llegada'|'hora_regreso'>>) {

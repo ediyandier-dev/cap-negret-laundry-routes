@@ -1,3 +1,4 @@
+import { parseCantidad } from './cantidad';
 import type { FilaRuta } from './route-csv';
 
 export type PdfItem = { str: string; x: number; y: number; page: number };
@@ -35,7 +36,7 @@ export function parseRutaPdfItems(items: PdfItem[]): FilaRuta[] {
     const zona = cells.zona ?? '';
     if (/^totales?$/i.test(zona.trim()) || !cells.cliente?.trim()) continue;
     const mark = (k: Key) => /^(x|si|sí|s|1)$/i.test(cells[k]?.trim() ?? '');
-    const num = (k: Key) => { const n = parseInt(cells[k] ?? '', 10); return Number.isFinite(n) && n > 0 ? n : 0; };
+    const num = (k: Key) => parseCantidad(cells[k]) ?? 0;
     rows.push({ orden: rows.length + 1, zona, cliente: cells.cliente.trim(), hora_apertura: cells.hora_apertura ?? '', hora_reparto: cells.hora_reparto ?? '',
       papel: mark('papel'), pago_contado: mark('pago_contado'), llaves: mark('llaves'), codigo_acceso: cells.codigo_acceso ?? '', recogida: mark('recogida'),
       salen_carros: num('salen_carros'), salen_sacas: num('salen_sacas'), notas: '' });
