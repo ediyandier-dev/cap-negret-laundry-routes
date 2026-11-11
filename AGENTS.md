@@ -30,7 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
-- Keep daily driver/vehicle/time information in `jornadas`; one row per user and date prevents duplicating day-level state per client.
+- Keep assigned route, vehicle and timestamps in `rutas` and delivery/collection data in `paradas`; the old per-user daily model is deprecated.
+- Store identity in `profiles` and permissions in `user_roles`; driver updates are restricted by database triggers in addition to RLS.
+- Import routes through the transactional `crear_ruta_csv` RPC; client creation, reuse and stop insertion must succeed together.
 - Use user-scoped local caches and a durable ordered write queue in `src/lib/offline.ts`; never discard failed writes or mix accounts.
 - Keep private screens under the authenticated layout and enforce ownership through database RLS; offline cached sessions only grant local UI access.
 - Generate the offline worker with vite-plugin-pwa and register solely through the preview-safe wrapper; previews must never acquire an app-shell worker.

@@ -1,10 +1,11 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { miPerfil } from '@/lib/cap';
 import { supabase } from "@/integrations/supabase/client";
 import { setLocalOwner, flush } from "@/lib/offline";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
     // getSession works offline (cached locally), so the driver can keep working without coverage
     const { data } = await supabase.auth.getSession();
     if (!data.session) throw redirect({ to: "/auth" });
@@ -13,6 +14,9 @@ export const Route = createFileRoute("/_authenticated")({
       if (verified.error && !/fetch|network/i.test(verified.error.message)) throw redirect({ to: "/auth" });
     }
     setLocalOwner(data.session.user.id);
+    const profile = await miPerfil();
+    const adminPages = ['/admin', '/clientes', '/cuentas', '/crear-ruta', '/ruta-admin'];
+    if (profile?.rol !== 'admin' && adminPages.some((p) => location.pathname.startsWith(p))) throw redirect({ to: '/chofer' });
     void flush();
   },
   component: () => <Outlet />,
