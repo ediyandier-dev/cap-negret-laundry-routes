@@ -47,8 +47,8 @@ function ClientesPage() {
     if (!file) return;
     const result = Papa.parse<Record<string, string>>(await file.text(), { header: true, skipEmptyLines: true, transformHeader: (h) => h.trim().toLowerCase().replace(/\s+/g, "_") });
     if (result.errors.length) { toast.error("CSV no válido. Revisa las columnas y los separadores."); return; }
-    const cs: Cliente[] = result.data.filter((r) => r.nombre?.trim()).map((r, i) => ({
-      id: crypto.randomUUID(), nombre: r.nombre?.trim() ?? "", zona: r.zona ?? "", hora_apertura: r.hora_apertura ?? "", hora_recogida: r.hora_recogida ?? "", codigo_acceso: r.codigo_acceso ?? "", tiene_llaves: esSi(r.tiene_llaves), papel: esSi(r.papel), notas: r.notas ?? "", orden: Math.max(-1, ...clientes.map((c) => c.orden)) + i + 1, activo: r.activo ? esSi(r.activo) : true,
+    const cs: Cliente[] = result.data.filter((r) => r["nombre"]?.trim()).map((r, i) => ({
+      id: crypto.randomUUID(), nombre: r["nombre"]?.trim() ?? "", zona: r["zona"] ?? "", hora_apertura: r["hora_apertura"] ?? "", hora_recogida: r["hora_recogida"] ?? "", codigo_acceso: r["codigo_acceso"] ?? "", tiene_llaves: esSi(r["tiene_llaves"]), papel: esSi(r["papel"]), notas: r["notas"] ?? "", orden: Math.max(-1, ...clientes.map((c) => c.orden)) + i + 1, activo: r["activo"] ? esSi(r["activo"]) : true,
     }));
     if (!cs.length) { toast.error("No hay clientes. El CSV debe incluir la columna nombre."); return; }
     if (!confirm(`¿Importar ${cs.length} clientes nuevos?`)) return;
