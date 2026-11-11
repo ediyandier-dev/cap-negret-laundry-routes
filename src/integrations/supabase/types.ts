@@ -179,7 +179,9 @@ export type Database = {
           codigo_acceso: string | null
           completada: boolean
           entran_carros: number
+          entran_carros_n: number
           entran_sacas: number
+          entran_sacas_n: number
           hora_apertura: string | null
           hora_completada: string | null
           hora_inicio: string | null
@@ -194,7 +196,9 @@ export type Database = {
           recogida: boolean
           ruta_id: string
           salen_carros: number
+          salen_carros_n: number
           salen_sacas: number
+          salen_sacas_n: number
           tiene_llaves: boolean
           zona: string
         }
@@ -204,7 +208,9 @@ export type Database = {
           codigo_acceso?: string | null
           completada?: boolean
           entran_carros?: number
+          entran_carros_n?: number
           entran_sacas?: number
+          entran_sacas_n?: number
           hora_apertura?: string | null
           hora_completada?: string | null
           hora_inicio?: string | null
@@ -219,7 +225,9 @@ export type Database = {
           recogida?: boolean
           ruta_id: string
           salen_carros?: number
+          salen_carros_n?: number
           salen_sacas?: number
+          salen_sacas_n?: number
           tiene_llaves?: boolean
           zona?: string
         }
@@ -229,7 +237,9 @@ export type Database = {
           codigo_acceso?: string | null
           completada?: boolean
           entran_carros?: number
+          entran_carros_n?: number
           entran_sacas?: number
+          entran_sacas_n?: number
           hora_apertura?: string | null
           hora_completada?: string | null
           hora_inicio?: string | null
@@ -244,7 +254,9 @@ export type Database = {
           recogida?: boolean
           ruta_id?: string
           salen_carros?: number
+          salen_carros_n?: number
           salen_sacas?: number
+          salen_sacas_n?: number
           tiene_llaves?: boolean
           zona?: string
         }

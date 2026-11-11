@@ -50,6 +50,13 @@
       "when": 1794421328182,
       "tag": "0006_vehicles",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794423496967,
+      "tag": "0007_fractional_quantities",
+      "breakpoints": true
     }
   ]
 }
