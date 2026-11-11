@@ -1,4 +1,5 @@
 # Cap Negret Reparto
+- [ ] Importar fotos y documentos desde el inicio del administrador, revisar y guardar borradores.
 - [x] Corregir el salto a administración y comprobar navegación e inicio con cuenta de repartidor.
 - [x] Reparar inicio de ruta y fotos del chófer, con comprobación real.
 - [x] Registrar inicio y duración de cada parada y regreso antes de llegada a lavandería.
