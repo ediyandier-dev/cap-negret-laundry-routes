@@ -1,5 +1,5 @@
 # Cap Negret Reparto
-- [ ] Hacer visible la opción de añadir clientes con foto o archivo y verificar ambos selectores en móvil.
+- [x] Hacer visible la opción de añadir clientes con foto o archivo y verificar ambos selectores en móvil.
 - [x] Omitir clientes registrados al importar fotos y verificar revisión y guardado.
 - [x] Importar clientes desde fotos y documentos con revisión y comprobar guardado.
 - [x] Marcar carros y sacas cargados por cliente, guardar sin conexión y verificar con sesión real.
