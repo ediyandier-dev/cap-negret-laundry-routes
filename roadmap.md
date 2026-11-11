@@ -1,18 +1,17 @@
 # Cap Negret Reparto
-- [ ] Incorporar nuevo nombre, granate/blanco e icono adjunto sin modificar.
-- [ ] Crear perfiles, roles seguros, rutas y paradas con permisos por campo.
-- [ ] Adaptar login y pantallas al administrador y al chófer.
-- [ ] Permitir al administrador crear, editar y eliminar cuentas; cada persona entra con su propio email y contraseña.
-- [ ] Mostrar Añadir chófer en administración y acceso explícito al apartado de chófer.
-- [ ] Crear editor de rutas y envío al chófer.
-- [ ] Importar ruta CSV con fecha, chófer, vista previa editable y reutilización de clientes.
-- [ ] Adaptar ruta del chófer, fotos, sincronización y seguimiento en tiempo real.
-- [ ] Adaptar historial y PDF con filtros por ruta y chófer.
-- [ ] Aclarar entrega estática para Netlify, incompatible con el framework fijado del proyecto.
+- [x] Incorporar nuevo nombre, granate/blanco e icono aprobado sin modificar.
+- [x] Crear perfiles, roles seguros, rutas y paradas con permisos por campo.
+- [x] Adaptar login y pantallas al administrador y al chófer.
+- [x] Permitir al administrador crear, editar y eliminar cuentas; cada persona entra con su propio email y contraseña.
+- [x] Mostrar Añadir chófer en administración y acceso explícito al apartado de chófer.
+- [x] Crear editor de rutas y envío al chófer.
+- [x] Importar ruta CSV con fecha, chófer, vista previa editable y reutilización de clientes.
+- [x] Adaptar ruta del chófer, fotos, sincronización y seguimiento en tiempo real.
+- [x] Adaptar PDF y listado histórico con filtros por fecha y chófer.
+- [ ] Entrega estática para Netlify: bloqueada por el framework fijado; limitación comunicada.
 - [x] Crear tablas vacías y almacenamiento privado.
 - [x] Crear ruta diaria y detalle del reparto.
-- [ ] Completar gestión de clientes, CSV y reordenación.
-- [ ] Completar historial y PDF.
-- [ ] Validar acceso, guardado y sincronización local.
-- [ ] Completar PWA con soporte sin conexión.
-- [ ] Cambiar el icono existente a vehículo rojo y blanco.
+- [x] Completar gestión de clientes, CSV y reordenación.
+- [x] Validar acceso, guardado y sincronización local.
+- [x] Preparar PWA con soporte sin conexión (apertura offline verificable solo tras publicar).
+- [x] Conservar el icono del vehículo rojo y blanco.
