@@ -4,13 +4,13 @@ export const Route = createFileRoute("/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Reparto Lavandería" },
+      { title: "Cap Negret Reparto" },
       { name: "description", content: "Ruta diaria del repartidor: clientes, carros, sacas y fotos." },
-      { property: "og:title", content: "Reparto Lavandería" },
+      { property: "og:title", content: "Cap Negret Reparto" },
       { property: "og:description", content: "Ruta diaria del repartidor: clientes, carros, sacas y fotos." },
     ],
   }),
   beforeLoad: () => {
-    throw redirect({ to: "/ruta" });
+    throw redirect({ to: "/entrada" });
   },
 });
