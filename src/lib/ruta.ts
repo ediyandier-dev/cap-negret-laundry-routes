@@ -7,7 +7,7 @@ export function agruparPorZona(clientes: Cliente[]): [string, Cliente[]][] {
   for (const c of sorted) {
     const z = c.zona?.trim() ?? "";
     if (!map.has(z)) map.set(z, []);
-    map.get(z)!.push(c);
+    map.get(z)?.push(c);
   }
   return Array.from(map.entries());
 }

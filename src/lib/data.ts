@@ -43,7 +43,7 @@ export type Foto = {
   tipo: "entregado" | "recogido";
   url: string;
   fecha_hora: string;
-  preview?: string;
+  preview?: string | null | undefined;
 };
 
 export function hoy() {
@@ -212,7 +212,9 @@ async function compress(file: File): Promise<string> {
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(img.width * scale);
   canvas.height = Math.round(img.height * scale);
-  canvas.getContext("2d")!.drawImage(img, 0, 0, canvas.width, canvas.height);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("No se pudo preparar la foto");
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL("image/jpeg", 0.7);
 }
 

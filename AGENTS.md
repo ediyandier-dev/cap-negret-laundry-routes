@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep daily driver/vehicle/time information in `jornadas`; one row per user and date prevents duplicating day-level state per client.
+- Use user-scoped local caches and a durable ordered write queue in `src/lib/offline.ts`; never discard failed writes or mix accounts.
+- Keep private screens under the authenticated layout and enforce ownership through database RLS; offline cached sessions only grant local UI access.
+- Generate the offline worker with vite-plugin-pwa and register solely through the preview-safe wrapper; previews must never acquire an app-shell worker.

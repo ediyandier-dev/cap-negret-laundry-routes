@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Check, KeyRound, FileText, PackageOpen, Play, Flag, LogOut, Clock } from "lucide-react";
@@ -31,6 +32,8 @@ export const Route = createFileRoute("/_authenticated/ruta")({
 });
 
 function RutaPage() {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const fecha = hoy();
   const [clientes, setClientes] = useState<Cliente[] | null>(null);
   const [repartos, setRepartos] = useState<Reparto[]>([]);
@@ -107,6 +110,7 @@ function RutaPage() {
           <div className="grid grid-cols-2 gap-2">
             <Button
               size="xl"
+              className="px-2 text-base"
               variant={jornada.hora_salida ? "secondary" : "default"}
               onClick={() => {
                 if (jornada.hora_salida && !confirm("¿Volver a registrar la hora de salida?")) return;
@@ -118,6 +122,7 @@ function RutaPage() {
             </Button>
             <Button
               size="xl"
+              className="px-2 text-base"
               variant={jornada.hora_llegada ? "secondary" : "success"}
               disabled={!jornada.hora_salida}
               onClick={() => {
@@ -163,20 +168,22 @@ function RutaPage() {
         ))
       )}
 
-      <button
+      <Button variant="ghost"
         className="mx-auto mt-6 flex items-center gap-2 text-sm font-bold text-muted-foreground"
         onClick={async () => {
+          await queryClient.cancelQueries();
+          queryClient.clear();
           await supabase.auth.signOut();
-          window.location.href = "/auth";
+          navigate({ to: "/auth", replace: true });
         }}
       >
         <LogOut className="h-4 w-4" /> Cerrar sesión
-      </button>
+      </Button>
     </AppShell>
   );
 }
 
-function ClienteCard({ c, r, fecha }: { c: Cliente; r?: Reparto; fecha: string }) {
+function ClienteCard({ c, r, fecha }: { c: Cliente; r?: Reparto | undefined; fecha: string }) {
   const hecho = r?.hecho;
   return (
     <Link

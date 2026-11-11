@@ -7,13 +7,16 @@ export type Op =
   | { id: string; kind: "delete"; table: Table; rowId: string }
   | { id: string; kind: "photo"; path: string; dataUrl: string; foto: Record<string, unknown> };
 
-const QKEY = "rl:queue";
+let owner = "";
+export function setLocalOwner(userId: string) { owner = userId; }
+const prefix = () => `rl:${owner}:`;
+const queueKey = () => prefix() + "queue";
 const isBrowser = () => typeof window !== "undefined";
 
 export function cacheGet<T>(key: string, fallback: T): T {
   if (!isBrowser()) return fallback;
   try {
-    const v = localStorage.getItem("rl:" + key);
+    const v = localStorage.getItem(prefix() + key);
     return v ? (JSON.parse(v) as T) : fallback;
   } catch {
     return fallback;
@@ -22,34 +25,38 @@ export function cacheGet<T>(key: string, fallback: T): T {
 export function cacheSet(key: string, value: unknown) {
   if (!isBrowser()) return;
   try {
-    localStorage.setItem("rl:" + key, JSON.stringify(value));
+    localStorage.setItem(prefix() + key, JSON.stringify(value));
   } catch {
-    /* storage full */
+    throw new Error("Memoria local llena. No se pudo guardar.");
   }
 }
 
 export function getQueue(): Op[] {
   if (!isBrowser()) return [];
   try {
-    return JSON.parse(localStorage.getItem(QKEY) || "[]");
+    return JSON.parse(localStorage.getItem(queueKey()) || "[]");
   } catch {
     return [];
   }
 }
 function setQueue(q: Op[]) {
-  localStorage.setItem(QKEY, JSON.stringify(q));
+  localStorage.setItem(queueKey(), JSON.stringify(q));
   window.dispatchEvent(new CustomEvent("rl:queue", { detail: q.length }));
 }
 
-export function enqueue(op: Omit<Op, "id">) {
+type PendingOp = Op extends infer O ? O extends Op ? Omit<O, "id"> : never : never;
+export function enqueue(op: PendingOp) {
   const q = getQueue();
-  q.push({ ...op, id: crypto.randomUUID() } as Op);
+  if (!owner) throw new Error("Inicia sesión para guardar");
+  const secured = op.kind === "upsert" ? { ...op, row: { ...op.row, user_id: owner } } : op.kind === "photo" ? { ...op, foto: { ...op.foto, user_id: owner } } : op;
+  q.push({ ...secured, id: crypto.randomUUID() } as Op);
   setQueue(q);
   void flush();
 }
 
 function dataUrlToBlob(dataUrl: string) {
   const [meta, b64] = dataUrl.split(",");
+  if (!meta || !b64) throw new Error("Foto no válida");
   const mime = meta.match(/:(.*?);/)?.[1] ?? "image/jpeg";
   const bin = atob(b64);
   const arr = new Uint8Array(bin.length);
@@ -59,12 +66,13 @@ function dataUrlToBlob(dataUrl: string) {
 
 let flushing = false;
 export async function flush(): Promise<void> {
-  if (!isBrowser() || flushing || !navigator.onLine) return;
+  if (!isBrowser() || flushing || !navigator.onLine || !owner) return;
   flushing = true;
   try {
     let q = getQueue();
     while (q.length) {
       const op = q[0];
+      if (!op) break;
       let error: unknown = null;
       if (op.kind === "upsert") {
         ({ error } = await supabase
@@ -81,9 +89,8 @@ export async function flush(): Promise<void> {
       }
       if (error) {
         console.warn("Sync error", error);
-        // network-type failure: stop and retry later; data errors: drop to avoid blocking the queue
-        const msg = String((error as { message?: string }).message ?? "");
-        if (/fetch|network|Failed/i.test(msg) || !navigator.onLine) break;
+        // Never discard unsynchronised work, including validation failures.
+        break;
       }
       q = getQueue().slice(1);
       setQueue(q);

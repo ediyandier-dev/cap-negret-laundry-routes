@@ -1,7 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { Truck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,7 +26,7 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function submit(e: React.FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
     setLoading(true);
     try {
@@ -55,9 +54,7 @@ function AuthPage() {
   return (
     <div className="flex min-h-screen flex-col bg-header px-6 py-10 text-header-foreground">
       <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-center text-center">
-        <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-accent text-accent-foreground">
-          <Truck className="h-10 w-10" />
-        </div>
+        <img src="/icon-512.png" width={112} height={112} alt="Vehículo rojo y blanco de Reparto Lavandería" className="rounded-lg" />
         <h1 className="mt-5 text-3xl font-black">Reparto Lavandería</h1>
         <p className="mt-1 opacity-80">{modo === "entrar" ? "Entra para ver tu ruta" : "Crea tu cuenta de chófer"}</p>
       </div>
@@ -73,9 +70,9 @@ function AuthPage() {
         <Button type="submit" size="xl" className="w-full" disabled={loading}>
           {loading ? "Un momento…" : modo === "entrar" ? "Entrar" : "Crear cuenta"}
         </Button>
-        <button type="button" className="w-full py-2 font-bold text-primary underline" onClick={() => setModo(modo === "entrar" ? "registro" : "entrar")}>
+        <Button variant="link" type="button" className="w-full py-2 font-bold" onClick={() => setModo(modo === "entrar" ? "registro" : "entrar")}>
           {modo === "entrar" ? "¿No tienes cuenta? Regístrate" : "Ya tengo cuenta"}
-        </button>
+        </Button>
       </form>
     </div>
   );
