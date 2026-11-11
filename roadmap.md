@@ -1,4 +1,5 @@
 # Cap Negret Reparto
+- [x] Importar clientes desde fotos y documentos con revisión y comprobar guardado.
 - [x] Marcar carros y sacas cargados por cliente, guardar sin conexión y verificar con sesión real.
 - [x] Importar fotos y documentos desde el inicio del administrador, revisar y guardar borradores.
 - [x] Corregir el salto a administración y comprobar navegación e inicio con cuenta de repartidor.

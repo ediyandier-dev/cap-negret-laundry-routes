@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from "react";
 import { DndContext, PointerSensor, KeyboardSensor, useSensor, useSensors, closestCenter } from "@dnd-kit/core";
 import { SortableContext, useSortable, verticalListSortingStrategy, arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import Papa from "papaparse";
 import { Plus, Search, Upload, GripVertical, Pencil, Trash2, X, Users, Power } from "lucide-react";
 import { toast } from "sonner";
 import { CapShell } from "@/components/CapShell";
@@ -11,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getClientes, saveCliente, saveClientesBulk, deleteCliente, type Cliente } from "@/lib/data";
-import { esSi } from "@/lib/ruta";
+import { ClientImportDialog } from "@/components/ClientImportDialog";
 
 export const Route = createFileRoute("/_authenticated/clientes")({
   head: () => ({ meta: [
@@ -30,6 +29,7 @@ function ClientesPage() {
   const [busqueda, setBusqueda] = useState("");
   const [zona, setZona] = useState("");
   const [edit, setEdit] = useState<Cliente | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 8 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
   useEffect(() => { void getClientes().then((cs) => { setClientes(cs); setLoading(false); }); }, []);
   const zonas = useMemo(() => [...new Set(clientes.map((c) => c.zona).filter(Boolean))].sort(), [clientes]);
@@ -43,17 +43,6 @@ function ClientesPage() {
     setEdit(null);
     toast.success("Cliente guardado");
   }
-  async function importar(file: File | undefined) {
-    if (!file) return;
-    const result = Papa.parse<Record<string, string>>(await file.text(), { header: true, skipEmptyLines: true, transformHeader: (h) => h.trim().toLowerCase().replace(/\s+/g, "_") });
-    if (result.errors.length) { toast.error("CSV no válido. Revisa las columnas y los separadores."); return; }
-    const cs: Cliente[] = result.data.filter((r) => r["nombre"]?.trim()).map((r, i) => ({
-      id: crypto.randomUUID(), nombre: r["nombre"]?.trim() ?? "", zona: r["zona"] ?? "", hora_apertura: r["hora_apertura"] ?? "", hora_recogida: r["hora_recogida"] ?? "", codigo_acceso: r["codigo_acceso"] ?? "", tiene_llaves: esSi(r["tiene_llaves"]), papel: esSi(r["papel"]), notas: r["notas"] ?? "", orden: Math.max(-1, ...clientes.map((c) => c.orden)) + i + 1, activo: r["activo"] ? esSi(r["activo"]) : true,
-    }));
-    if (!cs.length) { toast.error("No hay clientes. El CSV debe incluir la columna nombre."); return; }
-    if (!confirm(`¿Importar ${cs.length} clientes nuevos?`)) return;
-    saveClientesBulk(cs); setClientes((p) => [...p, ...cs]); toast.success(`${cs.length} clientes importados`);
-  }
   return <CapShell title="Clientes">
     <div className="mb-4 flex items-center justify-between gap-3">
       <div><h1 className="text-2xl font-black">Mis clientes</h1><p className="text-sm text-muted-foreground">{clientes.filter((c) => c.activo).length} activos · {clientes.length} en total</p></div>
@@ -62,7 +51,7 @@ function ClientesPage() {
     <div className="relative mb-2"><Search className="absolute left-3 top-4 h-5 w-5 text-muted-foreground" /><Input value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Buscar cliente…" aria-label="Buscar cliente" className="h-14 pl-10 text-lg" /></div>
     <div className="mb-4 flex gap-2">
       <select aria-label="Filtrar por zona" value={zona} onChange={(e) => setZona(e.target.value)} className="h-12 min-w-0 flex-1 rounded-md border border-input bg-card px-3 text-base"><option value="">Todas las zonas</option>{zonas.map((z) => <option key={z}>{z}</option>)}</select>
-      <Button variant="outline" className="h-12" asChild><label><Upload /> CSV<input type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => { void importar(e.target.files?.[0]); e.target.value = ""; }} /></label></Button>
+      <Button variant="outline" className="h-12" disabled={loading} onClick={() => setImportOpen(true)}><Upload /> Importar</Button>
     </div>
     {loading ? <p className="py-10 text-center text-muted-foreground">Cargando…</p> : !clientes.length ? <div className="empty-state"><div className="empty-state-icon"><Users /></div><h2 className="text-xl font-bold">Tu lista está vacía</h2><p className="mt-2 text-muted-foreground">Añade tu primer cliente</p><Button size="xl" className="mt-5" onClick={nuevo}><Plus /> Nuevo cliente</Button></div> : !lista.length ? <p className="py-10 text-center text-muted-foreground">No hay clientes que coincidan.</p> :
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={({ active, over }) => {
@@ -76,6 +65,7 @@ function ClientesPage() {
         deleteCliente(c.id); setClientes((p) => p.filter((x) => x.id !== c.id)); toast.success("Cliente borrado");
       }} />)}</div></SortableContext></DndContext>}
     {edit && <ClienteForm value={edit} onSave={guardar} close={() => setEdit(null)} zonas={zonas} />}
+    {importOpen && <ClientImportDialog close={() => setImportOpen(false)} nextOrder={Math.max(-1, ...clientes.map((c) => c.orden)) + 1} onSave={(cs) => { saveClientesBulk(cs); setClientes((p) => [...p, ...cs]); setImportOpen(false); toast.success(`${cs.length} clientes guardados`); }} />}
   </CapShell>;
 }
 
