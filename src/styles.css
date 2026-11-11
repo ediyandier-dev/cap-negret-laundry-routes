@@ -135,3 +135,8 @@
   }
   h1, h2, h3 { font-family: var(--font-display); }
 }
+
+.empty-state { text-align: center; padding: 48px 16px; }
+.empty-state-icon { display: flex; justify-content: center; margin-bottom: 20px; color: var(--muted-foreground); }
+.empty-state-icon svg { width: 48px; height: 48px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
