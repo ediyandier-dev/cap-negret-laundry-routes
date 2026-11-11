@@ -14,6 +14,35 @@ export type Database = {
   }
   public: {
     Tables: {
+      avisos_ruta: {
+        Row: {
+          fecha_hora: string
+          id: string
+          ruta_id: string
+          tipo: string
+        }
+        Insert: {
+          fecha_hora?: string
+          id?: string
+          ruta_id: string
+          tipo: string
+        }
+        Update: {
+          fecha_hora?: string
+          id?: string
+          ruta_id?: string
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "avisos_ruta_ruta_id_fkey"
+            columns: ["ruta_id"]
+            isOneToOne: false
+            referencedRelation: "rutas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clientes: {
         Row: {
           activo: boolean
@@ -150,6 +179,7 @@ export type Database = {
           entran_sacas: number
           hora_apertura: string | null
           hora_completada: string | null
+          hora_inicio: string | null
           hora_recogida: string | null
           id: string
           notas_admin: string
@@ -173,6 +203,7 @@ export type Database = {
           entran_sacas?: number
           hora_apertura?: string | null
           hora_completada?: string | null
+          hora_inicio?: string | null
           hora_recogida?: string | null
           id?: string
           notas_admin?: string
@@ -196,6 +227,7 @@ export type Database = {
           entran_sacas?: number
           hora_apertura?: string | null
           hora_completada?: string | null
+          hora_inicio?: string | null
           hora_recogida?: string | null
           id?: string
           notas_admin?: string
@@ -309,6 +341,7 @@ export type Database = {
           estado: string
           fecha: string
           hora_llegada: string | null
+          hora_regreso: string | null
           hora_salida: string | null
           id: string
           matricula: string
@@ -320,6 +353,7 @@ export type Database = {
           estado?: string
           fecha: string
           hora_llegada?: string | null
+          hora_regreso?: string | null
           hora_salida?: string | null
           id?: string
           matricula?: string
@@ -331,6 +365,7 @@ export type Database = {
           estado?: string
           fecha?: string
           hora_llegada?: string | null
+          hora_regreso?: string | null
           hora_salida?: string | null
           id?: string
           matricula?: string
