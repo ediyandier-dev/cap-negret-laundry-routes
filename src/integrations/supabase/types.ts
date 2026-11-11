@@ -411,6 +411,48 @@ export type Database = {
         }
         Relationships: []
       }
+      vehiculos: {
+        Row: {
+          activo: boolean
+          chofer_id: string | null
+          created_at: string
+          id: string
+          matricula: string
+          tipo: string
+        }
+        Insert: {
+          activo?: boolean
+          chofer_id?: string | null
+          created_at?: string
+          id?: string
+          matricula: string
+          tipo?: string
+        }
+        Update: {
+          activo?: boolean
+          chofer_id?: string | null
+          created_at?: string
+          id?: string
+          matricula?: string
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehiculos_chofer_id_fkey"
+            columns: ["chofer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehiculos_chofer_id_fkey"
+            columns: ["chofer_id"]
+            isOneToOne: false
+            referencedRelation: "usuarios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       usuarios: {
