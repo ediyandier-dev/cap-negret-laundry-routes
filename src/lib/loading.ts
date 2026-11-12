@@ -1,5 +1,9 @@
 type LoadStop = { salen_carros: number; salen_sacas: number; carros_cargados: boolean; sacas_cargadas: boolean };
 
+export function pendingLoading(stops: LoadStop[]) {
+  return stops.filter(p => (p.salen_carros > 0 && !p.carros_cargados) || (p.salen_sacas > 0 && !p.sacas_cargadas));
+}
+
 export function loadingSummary(stops: LoadStop[]) {
   return stops.reduce((total, stop) => ({
     carros: total.carros + stop.salen_carros,
