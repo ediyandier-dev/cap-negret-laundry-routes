@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
+- Share the route calendar and availability clock between admin and driver lists; calculate availability in Europe/Madrid through the existing read-only helper so dates and controls agree.
 - Keep assigned route, vehicle and timestamps in `rutas` and delivery/collection data in `paradas`; the old per-user daily model is deprecated.
 - Keep return departure separate from laundry arrival; route completion records arrival, stop clocks use explicit start/end timestamps, and database triggers persist route alerts so offline synchronization cannot lose them.
 - Store identity in `profiles` and permissions in `user_roles`; driver updates are restricted by database triggers in addition to RLS.
