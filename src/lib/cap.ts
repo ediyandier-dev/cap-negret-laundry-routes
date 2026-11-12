@@ -2,6 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { cacheGet, cacheSet, enqueue, getQueue } from "./offline";
 import { driverRoutes } from './driver-access';
+import { soloLectura } from './timing';
 const Q = ['salen_carros','salen_sacas','entran_carros','entran_sacas'] as const;
 /** Exposes the quarter-precision columns under the usual names. */
 const conCuartos = (p: Parada): Parada => ({ ...p, salen_carros: Number(p.salen_carros_n), salen_sacas: Number(p.salen_sacas_n), entran_carros: Number(p.entran_carros_n), entran_sacas: Number(p.entran_sacas_n) });
@@ -46,6 +47,8 @@ export const metadata = (title: string, description: string) => ({ meta: [
 ] });
 
 export function guardarRecogida(p: Parada, patch: Partial<Pick<Parada,'recogida'|'papel'|'pago_contado'|'entran_carros'|'entran_sacas'|'salen_carros'|'salen_sacas'|'observaciones'|'completada'|'hora_completada'|'hora_inicio'|'carros_cargados'|'sacas_cargadas'>>) {
+  const ruta = cacheGet<Ruta[]>('rutas', []).find((r) => r.id === p.ruta_id);
+  if (ruta && soloLectura(ruta.fecha) && cacheGet<Usuario | null>('perfil', null)?.rol !== 'admin') throw new Error('Esta ruta es de un día próximo: solo puedes verla');
   const next = { ...p, ...patch };
   const rows = cacheGet<Parada[]>('paradas:'+p.ruta_id, []);
   cacheSet('paradas:'+p.ruta_id, rows.map((r) => r.id === p.id ? next : r));
