@@ -20,3 +20,11 @@ export function stopStart(p: { completada: boolean; hora_inicio: string | null; 
 export function completionTime(p: { hora_completada: string | null }, now: string) {
   return p.hora_completada || now;
 }
+/** Today's date in Madrid as YYYY-MM-DD. */
+export function hoyMadrid(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
+/** Drivers can only view (not edit) routes dated after today. */
+export function soloLectura(fecha: string, now = new Date()) {
+  return fecha > hoyMadrid(now);
+}
