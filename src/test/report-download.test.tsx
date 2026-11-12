@@ -5,6 +5,7 @@ import { ReportDownload } from '@/components/ReportDownload';
 const mocks = vi.hoisted(() => ({ create: vi.fn(), deliver: vi.fn() }));
 vi.mock('@/lib/informe', () => ({ crearInforme: mocks.create }));
 vi.mock('@/lib/file-delivery', () => ({ deliverFile: mocks.deliver }));
+vi.mock('@/components/ReportPreview', () => ({ ReportPreview: () => null }));
 afterEach(() => vi.clearAllMocks());
 
 it('prepares the report before the click and delivers that exact PDF synchronously', async () => {
