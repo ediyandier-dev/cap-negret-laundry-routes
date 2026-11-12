@@ -24,7 +24,9 @@ export function completionTime(p: { hora_completada: string | null }, now: strin
 export function hoyMadrid(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
-/** Drivers can only view (not edit) routes dated after today. */
+/** Availability starts at 03:00 on the route date in Madrid, including DST. */
 export function soloLectura(fecha: string, now = new Date()) {
-  return fecha > hoyMadrid(now);
+  const today = hoyMadrid(now);
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23' }).format(now));
+  return fecha > today || (fecha === today && hour < 3);
 }

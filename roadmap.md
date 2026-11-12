@@ -1,4 +1,5 @@
 # Cap Negret Reparto
+- [ ] Añadir calendario compartido y volantes de disponibilidad desde las 03:00 (Madrid); comprobar móvil y horario.
 - [x] Añadir vista del informe y Guardar PDF independiente; descarga verificada en móvil simulado (app instalada del usuario no disponible).
 - [x] Corregir descarga del informe del administrador y verificar el PDF con una ruta real.
 - [x] Corregir el tipo opcional del visor y verificar la firma en Recibí.
