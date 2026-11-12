@@ -14,9 +14,11 @@ export async function signedDocument(bytes: ArrayBuffer | Uint8Array, filename: 
     pdf = await PDFDocument.create();
     const preceding = original.getPageIndices().slice(0, -1);
     for (const copied of await pdf.copyPages(original, preceding)) pdf.addPage(copied);
-    const embedded = await pdf.embedPage(last);
     const sheet = pdf.addPage([width, height + 110]);
-    sheet.drawPage(embedded, { x: 0, y: 110, width, height });
+    if (last.node.Contents()) {
+      const embedded = await pdf.embedPage(last);
+      sheet.drawPage(embedded, { x: 0, y: 110, width, height });
+    }
   } else if (extension && ['png', 'jpg', 'jpeg'].includes(extension)) {
     pdf = await PDFDocument.create();
     const image = extension === 'png' ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
