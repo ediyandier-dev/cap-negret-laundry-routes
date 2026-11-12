@@ -26,7 +26,7 @@ function NominasAdmin() {
     const ins = await supabase.from('documentos_nomina').insert({ chofer_id: chofer, mes: mes + '-01', tipo, archivo: path, nombre_archivo: file.name });
     setBusy(false);
     if (ins.error) return toast.error('No se pudo guardar');
-    toast.success(`${tipoDoc(tipo)} enviada a ${nombre(chofer)}`); setFile(null); void refetch();
+    toast.success(`${tipoDoc(tipo)} enviada a ${nombre(chofer)}`); setFile(null); void refetch(); return undefined;
   };
   const borrar = async (id: string, archivo: string) => { if (!confirm('¿Eliminar este documento?')) return; await supabase.from('documentos_nomina').delete().eq('id', id); await supabase.storage.from('nominas').remove([archivo]); void refetch(); };
   return <CapShell title="Nóminas y horas">
