@@ -3,7 +3,8 @@ import { PDFDocument, StandardFonts } from 'pdf-lib';
 /** Preserve the original sheet and reserve extra space for the stored signature. */
 export async function signedDocument(bytes: ArrayBuffer | Uint8Array, filename: string, signature: string, signedAt: string | null): Promise<Uint8Array> {
   const extension = filename.split('.').pop()?.toLowerCase();
-  const isPdf = new TextDecoder().decode(new Uint8Array(bytes instanceof ArrayBuffer ? bytes : bytes.buffer, bytes instanceof ArrayBuffer ? 0 : bytes.byteOffset, 5)) === '%PDF-';
+  const source = bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes;
+  const isPdf = new TextDecoder().decode(source.subarray(0, 5)) === '%PDF-';
   let pdf: PDFDocument;
   if (isPdf) {
     pdf = await PDFDocument.load(bytes);
