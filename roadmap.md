@@ -1,4 +1,5 @@
 # Cap Negret Reparto
+- [ ] Evitar descargas silenciosas en móvil instalado y verificar alternativas visibles para guardar el informe.
 - [x] Corregir descarga del informe del administrador y verificar el PDF con una ruta real.
 - [x] Corregir el tipo opcional del visor y verificar la firma en Recibí.
 - [x] Permitir corregir entregas y recogidas, reemplazar/eliminar fotos y adjuntar desde galería.
