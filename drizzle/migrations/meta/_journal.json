@@ -64,6 +64,13 @@
       "when": 1794426044946,
       "tag": "0008_stop_loading_checklist",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794478478053,
+      "tag": "0009_delivery_corrections_and_photo_updates",
+      "breakpoints": true
     }
   ]
 }
