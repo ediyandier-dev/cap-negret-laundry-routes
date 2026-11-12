@@ -25,7 +25,7 @@ export function RouteCalendar({ routes, fecha, onSelect, now }: { routes: Ruta[]
   const today = hoyMadrid(now);
   const selected = fecha ? new Date(`${fecha}T12:00:00`) : undefined;
   const next = routes.filter(r => r.fecha >= today && r.estado !== 'terminada').sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
-  return <section aria-label="Calendario de rutas" className="mb-5 border-b border-border pb-4">
+  return <section aria-label="Calendario de rutas" className="cap-calendar">
     <div className="flex min-h-9 items-center justify-between"><h2 className="text-lg font-bold">Calendario de rutas</h2>{fecha && <Button variant="ghost" size="sm" onClick={() => onSelect('')}>Todas las fechas</Button>}</div>
     <Calendar mode="single" locale={es} selected={selected} defaultMonth={new Date(`${today}T12:00:00`)} onSelect={date => onSelect(date ? dateKey(date) : '')} className="mx-auto w-full max-w-sm px-0" classNames={{ month: 'flex w-full flex-col gap-2', day: 'relative h-9 w-full p-0 text-center', week: 'mt-1 flex w-full' }} components={{
       DayButton: props => {
@@ -37,7 +37,7 @@ export function RouteCalendar({ routes, fecha, onSelect, now }: { routes: Ruta[]
         </CalendarDayButton>;
       },
     }} />
-    <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs"><span className="flex items-center gap-1"><SteeringWheel className="size-4 text-destructive" />No disponible</span><span className="flex items-center gap-1"><SteeringWheel className="size-4 text-success" />Disponible</span></div>
-    {next && <p className="mt-3 text-center text-sm font-bold">Próxima ruta · {next.fecha.split('-').reverse().join('/')} · {next.matricula || 'Sin matrícula'}</p>}
+    <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground"><span className="flex items-center gap-1"><SteeringWheel className="size-4 text-destructive" />No disponible</span><span className="flex items-center gap-1"><SteeringWheel className="size-4 text-success" />Disponible</span></div>
+    {next && <div className="mt-4 flex items-center gap-3 border-l-2 border-success bg-success-soft px-3 py-2"><RouteAvailability fecha={next.fecha} now={now}/><p className="text-sm"><span className="block text-xs font-bold text-muted-foreground">Próxima ruta</span><b>{next.fecha.split('-').reverse().join('/')}</b> · {next.matricula || 'Sin matrícula'}</p></div>}
   </section>;
 }
