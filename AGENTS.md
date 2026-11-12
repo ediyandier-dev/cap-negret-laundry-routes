@@ -41,4 +41,5 @@ use the editor.
 
 - Keep photo/document import in the administrator home dialog using the shared route editor; extract files in an authenticated, admin-checked server function and never save before review.
 - Store vehicle loading checks separately on stops and use the existing ordered offline queue, so loading never marks a delivery complete.
+- Queue photo replacements and removals with delivery edits; keep original stop timestamps on corrections so durations and delivery order do not change.
 - Import client photos/documents through a dedicated admin-checked extraction function and editable preview; filter normalized names against registered clients and repeated rows both before review and before saving through the existing ordered queue, without creating routes.
