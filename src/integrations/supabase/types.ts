@@ -103,6 +103,7 @@ export type Database = {
           chofer_id: string
           created_at: string
           firma: string | null
+          firma_posicion: Json | null
           firmado_at: string | null
           id: string
           mes: string
@@ -114,6 +115,7 @@ export type Database = {
           chofer_id: string
           created_at?: string
           firma?: string | null
+          firma_posicion?: Json | null
           firmado_at?: string | null
           id?: string
           mes: string
@@ -125,6 +127,7 @@ export type Database = {
           chofer_id?: string
           created_at?: string
           firma?: string | null
+          firma_posicion?: Json | null
           firmado_at?: string | null
           id?: string
           mes?: string
