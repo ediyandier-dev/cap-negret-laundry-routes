@@ -1,4 +1,7 @@
 # Cap Negret Reparto
+- [ ] Permitir corregir entregas y recogidas, reemplazar/eliminar fotos y adjuntar desde galería.
+- [ ] Ocultar la carga completada y registrar tiempos automáticos por parada con gráfica de colores compartida.
+- [ ] Verificar correcciones, fotos y tiempos con sesión real y pruebas.
 - [x] Hacer visible la opción de añadir clientes con foto o archivo y verificar ambos selectores en móvil.
 - [x] Omitir clientes registrados al importar fotos y verificar revisión y guardado.
 - [x] Importar clientes desde fotos y documentos con revisión y comprobar guardado.

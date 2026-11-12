@@ -13,3 +13,10 @@ export function routeStage(r: { estado: string; hora_regreso: string | null }) {
 export function canReturn(stops: { completada: boolean }[]) {
   return stops.length > 0 && stops.every(p => p.completada);
 }
+
+export function stopStart(p: { completada: boolean; hora_inicio: string | null }, r: { estado: string; hora_regreso: string | null } | undefined, now: string) {
+  return !p.completada && !p.hora_inicio && r?.estado === 'en_curso' && !r.hora_regreso ? now : null;
+}
+export function completionTime(p: { hora_completada: string | null }, now: string) {
+  return p.hora_completada || now;
+}
