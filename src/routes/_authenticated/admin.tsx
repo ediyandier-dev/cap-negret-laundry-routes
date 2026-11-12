@@ -5,7 +5,7 @@ import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { Plus, Upload, ChevronRight, Route as RouteIcon, UserPlus } from 'lucide-react';
 import { CapShell } from '@/components/CapShell';
 import { Button } from '@/components/ui/button';
-import { metadata, rutas, usuarios } from '@/lib/cap';
+import { metadata, rutas, usuarios, rutasPorDia, diaLargo } from '@/lib/cap';
 import { supabase } from '@/integrations/supabase/client';
 import { routeStage } from '@/lib/timing';
 import { RouteEditor } from './crear-ruta';
