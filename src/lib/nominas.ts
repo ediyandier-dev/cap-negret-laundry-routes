@@ -9,7 +9,19 @@ export async function documentos(): Promise<DocNomina[]> {
 }
 export async function abrirDocumento(d: DocNomina) {
   const w = window.open('', '_blank');
-  const { data, error } = await supabase.storage.from('nominas').createSignedUrl(d.archivo, 600);
-  if (error || !data) { w?.close(); throw new Error('No se pudo abrir el documento'); }
-  if (w) w.location.href = data.signedUrl; else window.location.href = data.signedUrl;
+  try {
+    if (d.firma) {
+      const { data, error } = await supabase.storage.from('nominas').download(d.archivo);
+      if (error || !data) throw new Error('No se pudo abrir el documento');
+      const { signedDocument } = await import('./signed-document');
+      const bytes = await signedDocument(await data.arrayBuffer(), d.nombre_archivo || d.archivo, d.firma, d.firmado_at);
+      const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }));
+      if (w) w.location.href = url; else window.location.href = url;
+      setTimeout(() => URL.revokeObjectURL(url), 600_000);
+      return;
+    }
+    const { data, error } = await supabase.storage.from('nominas').createSignedUrl(d.archivo, 600);
+    if (error || !data) throw new Error('No se pudo abrir el documento');
+    if (w) w.location.href = data.signedUrl; else window.location.href = data.signedUrl;
+  } catch (error) { w?.close(); throw error; }
 }
