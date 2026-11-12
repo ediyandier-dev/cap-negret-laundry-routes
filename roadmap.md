@@ -1,4 +1,5 @@
 # Cap Negret Reparto
+- [ ] Renovar únicamente el aspecto visual, inspirado en Spoke, y comprobar las pantallas en móvil y ordenador sin alterar el sistema.
 - [x] Añadir calendario compartido y volantes de disponibilidad desde las 03:00 (Madrid); selección de fecha y cambio rojo/verde verificados con sesión real, móvil y ordenador.
 - [x] Añadir vista del informe y Guardar PDF independiente; descarga verificada en móvil simulado (app instalada del usuario no disponible).
 - [x] Corregir descarga del informe del administrador y verificar el PDF con una ruta real.

@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
+- Keep the visual refresh in shared semantic styles and presentation components; route queries, availability, permissions and offline writes remain unchanged.
 - Share the route calendar and availability clock between admin and driver lists; calculate availability in Europe/Madrid through the existing read-only helper so dates and controls agree.
 - Keep assigned route, vehicle and timestamps in `rutas` and delivery/collection data in `paradas`; the old per-user daily model is deprecated.
 - Keep return departure separate from laundry arrival; route completion records arrival, stop clocks use explicit start/end timestamps, and database triggers persist route alerts so offline synchronization cannot lose them.

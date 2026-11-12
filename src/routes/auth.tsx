@@ -61,14 +61,14 @@ function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-header px-6 py-10 text-header-foreground">
-      <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-center text-center">
+    <div className="cap-auth flex min-h-screen flex-col bg-background px-6 py-6 text-foreground">
+      <div className="mx-auto mt-4 flex w-full max-w-sm flex-col items-center text-center">
         <img src={logo.url} width={112} height={112} alt="Cap Negret Lavanderías" className="rounded-lg" />
         <h1 className="mt-5 text-3xl font-black">Cap Negret Reparto</h1>
-        <p className="mt-1 opacity-80">{apartado === "chofer" ? "Acceso de chófer" : "Acceso de administración"}</p>
-        <div className="mt-4 grid w-full grid-cols-2 gap-2"><Button type="button" variant={apartado === "chofer" ? "default" : "header"} className="h-12" onClick={() => setApartado("chofer")}>Chófer</Button><Button type="button" variant={apartado === "admin" ? "default" : "header"} className="h-12" onClick={() => setApartado("admin")}>Administrador</Button></div>
+        <p className="mt-2 text-muted-foreground">{apartado === "chofer" ? "Acceso de chófer" : "Acceso de administración"}</p>
+        <div className="mt-6 grid w-full grid-cols-2 gap-1 rounded-lg bg-muted p-1"><Button type="button" variant={apartado === "chofer" ? "default" : "ghost"} className="h-12" onClick={() => setApartado("chofer")}>Chófer</Button><Button type="button" variant={apartado === "admin" ? "default" : "ghost"} className="h-12" onClick={() => setApartado("admin")}>Administrador</Button></div>
       </div>
-      <form onSubmit={submit} className="mx-auto mt-8 w-full max-w-sm space-y-4 rounded-2xl bg-card p-5 text-card-foreground">
+      <form onSubmit={submit} className="mx-auto mt-6 w-full max-w-sm space-y-4 text-card-foreground">
         {usaCodigo ? <div className="space-y-2"><Label htmlFor="codigo" className="text-base">Código personal</Label><Input id="codigo" required autoComplete="one-time-code" autoCapitalize="characters" value={codigo} onChange={(e) => setCodigo(e.target.value.toUpperCase())} className="h-14 text-center font-mono text-2xl tracking-widest" /></div> : <>
         <div className="space-y-2">
           <Label htmlFor="email" className="text-base">Email</Label>
