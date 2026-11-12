@@ -54,6 +54,37 @@ export function rutasPorDia(rs: Ruta[]): [string, Ruta[]][] {
 export function diaLargo(fecha: string) {
   return new Date(`${fecha}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
 }
+/** Groups routes by month, keeping the current order (newest first). */
+export function rutasPorMes(rs: Ruta[]): [string, Ruta[]][] {
+  const map = new Map<string, Ruta[]>();
+  for (const r of rs) {
+    const key = r.fecha.slice(0, 7);
+    const list = map.get(key) ?? [];
+    list.push(r);
+    map.set(key, list);
+  }
+  return Array.from(map.entries()).map(([key, list]) => [mesLargo(`${key}-01`), list] as [string, Ruta[]]);
+}
+/** "noviembre de 2026" for a YYYY-MM-DD date. */
+export function mesLargo(fecha: string) {
+  return new Date(`${fecha}T12:00:00`).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+}
+/** Map of route id to its clients' names (for search). */
+export async function clientesDeRutas(): Promise<Record<string, string[]>> {
+  const { data: ps, error } = await supabase.from('paradas').select('ruta_id, cliente_id');
+  if (error) throw error;
+  const { data: cs, error: e2 } = await supabase.from('clientes').select('id, nombre');
+  if (e2) throw e2;
+  const nombres = new Map((cs ?? []).map((c) => [c.id as string, c.nombre as string]));
+  const map: Record<string, string[]> = {};
+  for (const p of ps ?? []) {
+    const n = nombres.get(p.cliente_id);
+    if (!n) continue;
+    const list = (map[p.ruta_id] ??= []);
+    if (!list.includes(n)) list.push(n);
+  }
+  return map;
+}
 export const metadata = (title: string, description: string) => ({ meta: [
   { title: `${title} · Cap Negret Reparto` }, { name: 'description', content: description },
   { property: 'og:title', content: `${title} · Cap Negret Reparto` }, { property: 'og:description', content: description },
