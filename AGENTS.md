@@ -44,3 +44,4 @@ use the editor.
 - Queue photo replacements and removals with delivery edits; keep original stop timestamps on corrections so durations and delivery order do not change.
 - Import client photos/documents through a dedicated admin-checked extraction function and editable preview; filter normalized names against registered clients and repeated rows both before review and before saving through the existing ordered queue, without creating routes.
 - Compose signed payroll PDFs on opening from the private original and stored signature using pdf-lib, reserving space on the last sheet; this preserves originals and shares the same signed view between driver and admin.
+- Display payroll documents in the shared in-app viewer using authenticated downloads and PDF.js canvases; external blob navigation fails in mobile preview tabs.
