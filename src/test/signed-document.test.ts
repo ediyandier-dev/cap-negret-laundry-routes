@@ -6,7 +6,7 @@ const ink = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCA
 describe('firma en la hoja', () => {
   it('conserva las hojas del PDF e incorpora la firma en la última sin tapar el contenido', async () => {
     const original = await PDFDocument.create();
-    original.addPage([595, 842]); original.addPage([595, 842]);
+    original.addPage([595, 842]); original.addPage([595, 842]).drawText('Contenido original');
     const result = await PDFDocument.load(await signedDocument(await original.save(), 'nomina.pdf', ink, '2026-11-12T11:50:00Z'));
     expect(result.getPageCount()).toBe(2);
     expect(result.getPages()[0]?.getHeight()).toBe(842);

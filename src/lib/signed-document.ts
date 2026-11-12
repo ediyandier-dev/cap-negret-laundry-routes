@@ -7,12 +7,16 @@ export async function signedDocument(bytes: ArrayBuffer | Uint8Array, filename: 
   const isPdf = new TextDecoder().decode(source.subarray(0, 5)) === '%PDF-';
   let pdf: PDFDocument;
   if (isPdf) {
-    pdf = await PDFDocument.load(bytes);
-    const last = pdf.getPages().at(-1);
+    const original = await PDFDocument.load(bytes);
+    const last = original.getPages().at(-1);
     if (!last) throw new Error('El PDF no contiene hojas');
     const { width, height } = last.getSize();
-    last.setSize(width, height + 110);
-    last.translateContent(0, 110);
+    pdf = await PDFDocument.create();
+    const preceding = original.getPageIndices().slice(0, -1);
+    for (const copied of await pdf.copyPages(original, preceding)) pdf.addPage(copied);
+    const embedded = await pdf.embedPage(last);
+    const sheet = pdf.addPage([width, height + 110]);
+    sheet.drawPage(embedded, { x: 0, y: 110, width, height });
   } else if (extension && ['png', 'jpg', 'jpeg'].includes(extension)) {
     pdf = await PDFDocument.create();
     const image = extension === 'png' ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
