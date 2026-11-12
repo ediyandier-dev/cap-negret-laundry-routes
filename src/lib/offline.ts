@@ -6,7 +6,8 @@ export type Op =
   | { id: string; kind: "upsert"; table: Table; row: Record<string, unknown>; onConflict?: string }
   | { id: string; kind: "delete"; table: Table; rowId: string }
   | { id: string; kind: "update"; table: Table; rowId: string; row: Record<string, unknown> }
-  | { id: string; kind: "photo"; path: string; dataUrl: string; foto: Record<string, unknown> };
+  | { id: string; kind: "photo"; path: string; dataUrl: string; foto: Record<string, unknown>; previousPath?: string }
+  | { id: string; kind: "photo-delete"; rowId: string; path: string };
 
 let owner = "";
 export function setLocalOwner(userId: string) { owner = userId; }
@@ -89,12 +90,16 @@ export async function flush(): Promise<void> {
         error = result.error || (!result.data?.length ? new Error('El cambio no pudo guardarse: revisa el acceso a la ruta') : null);
       } else if (op.kind === "delete") {
         ({ error } = await supabase.from(op.table).delete().eq("id", op.rowId));
+      } else if (op.kind === 'photo-delete') {
+        ({ error } = await supabase.from('fotos').delete().eq('id', op.rowId));
+        if (!error) ({ error } = await supabase.storage.from('fotos').remove([op.path]));
       } else {
         const up = await supabase.storage
           .from("fotos")
           .upload(op.path, dataUrlToBlob(op.dataUrl), { upsert: true, contentType: "image/jpeg" });
         error = up.error;
-        if (!error) ({ error } = await supabase.from("fotos").upsert(op.foto as never, { onConflict: 'id', ignoreDuplicates: true }));
+        if (!error) ({ error } = await supabase.from("fotos").upsert(op.foto as never, { onConflict: 'id' }));
+        if (!error && op.previousPath) ({ error } = await supabase.storage.from('fotos').remove([op.previousPath]));
       }
       if (error) {
         console.warn("Sync error", error);

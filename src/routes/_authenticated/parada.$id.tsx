@@ -1,7 +1,7 @@
 import { fmtCantidad, redondearCuarto } from '@/lib/cantidad';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { queryOptions,useSuspenseQuery,useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Plus,Minus,Check } from 'lucide-react';
 import { CapShell } from '@/components/CapShell';
 import { Button } from '@/components/ui/button';
@@ -9,8 +9,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { StopPhotos } from '@/components/StopPhotos';
 import { toast } from 'sonner';
 import { metadata,rutas,paradas,guardarRecogida } from '@/lib/cap';
+import { stopStart, completionTime, duration, secondsBetween } from '@/lib/timing';
+import { useClock } from '@/components/RouteTiming';
 const q=(ruta:string)=>queryOptions({queryKey:['paradas-driver',ruta],queryFn:async()=>({ps:await paradas(ruta),r:(await rutas()).find(r=>r.id===ruta)})});
 export const Route=createFileRoute('/_authenticated/parada/$id')({validateSearch:(s:Record<string,unknown>)=>({ruta:String(s['ruta']||'')}),head:()=>metadata('Recogida','Registra lo recogido en la parada.'),loader:({context,location})=>context.queryClient.ensureQueryData(q(String(new URLSearchParams(location.searchStr).get('ruta')||''))),component:Stop});
-function Stop(){const {id}=Route.useParams();const {ruta}=Route.useSearch();const {data}=useSuspenseQuery(q(ruta));const [p,setP]=useState(data.ps.find((p)=>p.id===id));const nav=useNavigate();const qc=useQueryClient();if(!p)return <CapShell title="Parada"><p>Parada no encontrada</p></CapShell>;
+function Stop(){const {id}=Route.useParams();const {ruta}=Route.useSearch();const {data}=useSuspenseQuery(q(ruta));const [p,setP]=useState(data.ps.find((p)=>p.id===id));const nav=useNavigate();const qc=useQueryClient();const now=useClock();
+useEffect(()=>{if(!p)return;const start=stopStart(p,data.r,new Date().toISOString());if(start)setP(guardarRecogida(p,{hora_inicio:start}));},[p,data.r]);
+if(!p)return <CapShell title="Parada"><p>Parada no encontrada</p></CapShell>;
 const active=data.r?.estado==='en_curso'&&!data.r.hora_regreso;
 return <CapShell title={p.cliente_nombre}>{!active&&!p.completada&&<p className="mb-3 text-primary">Inicia la ruta desde Ruta del día</p>}{p.notas_admin&&<p className="mb-4">{p.notas_admin}</p>}{(['salen_carros','salen_sacas','entran_carros','entran_sacas'] as const).map((k)=><div key={k} className="mb-3 flex items-center justify-between gap-2 border-b border-border py-3"><b>{({salen_carros:'Carros que llevo (SC)',salen_sacas:'Sacas que llevo (SS)',entran_carros:'Carros que llevo a lavandería (CE)',entran_sacas:'Sacas que llevo a lavandería (SE)'})[k]}</b><div className="flex flex-col items-end gap-2"><div className="flex items-center gap-3"><Button size="stepper" variant="secondary" aria-label={`Restar ${k}`} onClick={()=>setP(guardarRecogida(p,{[k]:redondearCuarto(p[k]-1)}))}><Minus/></Button><b className="w-12 text-center text-2xl">{fmtCantidad(p[k])}</b><Button size="stepper" aria-label={`Sumar ${k}`} onClick={()=>setP(guardarRecogida(p,{[k]:p[k]+1}))}><Plus/></Button></div><div className="flex gap-2">{([['−¼',-0.25],['+¼',0.25],['+½',0.5]] as const).map(([t,d])=><Button key={t} variant="outline" className="h-10 min-w-12 text-lg" aria-label={`${t} ${k}`} onClick={()=>setP(guardarRecogida(p,{[k]:redondearCuarto(p[k]+d)}))}>{t}</Button>)}</div></div></div>)}<label className="my-4 flex h-14 items-center gap-3 text-lg font-bold"><input type="checkbox" className="h-6 w-6 accent-primary" checked={p.recogida} onChange={(e)=>setP(guardarRecogida(p,{recogida:e.target.checked}))}/>Recogida (R)</label><label className="block font-bold">Observaciones<Textarea aria-label="Observaciones" className="my-2 min-h-28 text-lg" value={p.observaciones} onChange={(e)=>setP(guardarRecogida(p,{observaciones:e.target.value}))}/></label><StopPhotos paradaId={p.id} readOnly={p.completada}/><Button size="xl" className="mt-5 w-full" disabled={!active||p.completada} onClick={async()=>{setP(guardarRecogida(p,{completada:true,hora_completada:new Date().toISOString()}));await qc.invalidateQueries();nav({to:'/ruta-chofer/$id',params:{id:ruta}});}}><Check/>Marcar como hecha</Button></CapShell>;}
