@@ -6,7 +6,7 @@ export type Op =
   | { id: string; kind: "upsert"; table: Table; row: Record<string, unknown>; onConflict?: string }
   | { id: string; kind: "delete"; table: Table; rowId: string }
   | { id: string; kind: "update"; table: Table; rowId: string; row: Record<string, unknown> }
-  | { id: string; kind: "photo"; path: string; dataUrl: string; foto: Record<string, unknown>; previousPath?: string }
+  | { id: string; kind: "photo"; path: string; dataUrl: string; foto: Record<string, unknown>; previousPath?: string | undefined }
   | { id: string; kind: "photo-delete"; rowId: string; path: string };
 
 let owner = "";

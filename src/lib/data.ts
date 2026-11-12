@@ -52,7 +52,7 @@ export function hoy() {
 }
 
 const pending = (table: string) =>
-  getQueue().some((o) => (o.kind === "photo" ? table === "fotos" : o.table === table));
+  getQueue().some((o) => (o.kind === "photo" || o.kind === 'photo-delete' ? table === "fotos" : o.table === table));
 
 const strip = <T extends Record<string, unknown>>(r: T) => {
   const { user_id: _u, created_at: _c, updated_at: _up, preview: _p, ...rest } = r as Record<string, unknown>;
