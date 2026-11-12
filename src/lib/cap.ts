@@ -52,8 +52,7 @@ export function rutasPorDia(rs: Ruta[]): [string, Ruta[]][] {
 }
 /** "jueves, 12 de noviembre" for a YYYY-MM-DD date. */
 export function diaLargo(fecha: string) {
-  const [y, m, d] = fecha.split('-').map(Number);
-  return new Date(y, (m ?? 1) - 1, d).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+  return new Date(`${fecha}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 export const metadata = (title: string, description: string) => ({ meta: [
   { title: `${title} · Cap Negret Reparto` }, { name: 'description', content: description },
