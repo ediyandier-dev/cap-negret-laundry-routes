@@ -1,0 +1,1 @@
+DO $migration$ DECLARE definition text; BEGIN SELECT pg_get_functiondef('public.guard_driver_fields()'::regprocedure) INTO definition; definition:=replace(definition, '''recogida'',''entran_carros''', '''recogida'',''papel'',''pago_contado'',''entran_carros'''); EXECUTE definition; END $migration$;
