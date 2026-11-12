@@ -40,6 +40,20 @@ export async function misRutas(): Promise<Ruta[]> {
   if (!id) return [];
   return driverRoutes(await rutas(), id);
 }
+/** Groups routes by day, keeping the current order (newest first). */
+export function rutasPorDia(rs: Ruta[]): [string, Ruta[]][] {
+  const map = new Map<string, Ruta[]>();
+  for (const r of rs) {
+    const list = map.get(r.fecha) ?? [];
+    list.push(r);
+    map.set(r.fecha, list);
+  }
+  return Array.from(map.entries());
+}
+/** "jueves, 12 de noviembre" for a YYYY-MM-DD date. */
+export function diaLargo(fecha: string) {
+  return new Date(`${fecha}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+}
 export const metadata = (title: string, description: string) => ({ meta: [
   { title: `${title} · Cap Negret Reparto` }, { name: 'description', content: description },
   { property: 'og:title', content: `${title} · Cap Negret Reparto` }, { property: 'og:description', content: description },
