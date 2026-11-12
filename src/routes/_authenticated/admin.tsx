@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
-import { Plus, Upload, ChevronRight, Route as RouteIcon, UserPlus } from 'lucide-react';
+import { Plus, Upload, ChevronRight, Route as RouteIcon, UserPlus, Search } from 'lucide-react';
 import { CapShell } from '@/components/CapShell';
 import { Button } from '@/components/ui/button';
 import { metadata, rutas, usuarios, rutasPorMes, clientesDeRutas } from '@/lib/cap';
@@ -16,7 +16,8 @@ const routesQuery = queryOptions({ queryKey: ['rutas'], queryFn: rutas });
 const clientsQuery = queryOptions({ queryKey: ['clientes'], queryFn: getClientes });
 const vehiclesQuery = queryOptions({ queryKey: ['vehiculos'], queryFn: vehiculos });
 const usersQuery = queryOptions({ queryKey: ['cuentas'], queryFn: usuarios });
-export const Route = createFileRoute('/_authenticated/admin')({ head: () => metadata('Administración','Crea y envía rutas a los chóferes.'), loader: async ({ context }) => { await Promise.all([context.queryClient.ensureQueryData(routesQuery), context.queryClient.ensureQueryData(usersQuery), context.queryClient.ensureQueryData(clientsQuery), context.queryClient.ensureQueryData(vehiclesQuery)]); }, component: AdminPage });
+const routeClientsQuery = queryOptions({ queryKey: ['clientes-rutas'], queryFn: clientesDeRutas });
+export const Route = createFileRoute('/_authenticated/admin')({ head: () => metadata('Administración','Crea y envía rutas a los chóferes.'), loader: async ({ context }) => { await Promise.all([context.queryClient.ensureQueryData(routesQuery), context.queryClient.ensureQueryData(usersQuery), context.queryClient.ensureQueryData(clientsQuery), context.queryClient.ensureQueryData(vehiclesQuery), context.queryClient.ensureQueryData(routeClientsQuery)]); }, component: AdminPage });
 function AdminPage() {
   const [importOpen, setImportOpen] = useState(false);
   const [fecha,setFecha]=useState(''); const [chofer,setChofer]=useState('');
