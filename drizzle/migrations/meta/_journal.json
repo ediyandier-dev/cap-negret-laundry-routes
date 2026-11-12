@@ -85,6 +85,13 @@
       "when": 1794482541238,
       "tag": "0011_payroll_and_future_route_lock",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1794486175054,
+      "tag": "0012_payroll_signature_position",
+      "breakpoints": true
     }
   ]
 }

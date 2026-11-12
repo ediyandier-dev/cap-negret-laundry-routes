@@ -1,0 +1,2 @@
+ALTER TABLE public.documentos_nomina ADD COLUMN firma_posicion jsonb;
+COMMENT ON COLUMN public.documentos_nomina.firma_posicion IS 'Signature rectangle on the original PDF: pageIndex, x, y, width, height';
