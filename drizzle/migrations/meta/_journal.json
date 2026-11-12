@@ -92,6 +92,13 @@
       "when": 1794486175054,
       "tag": "0012_payroll_signature_position",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794486327097,
+      "tag": "0013_allow_payroll_signature_reposition",
+      "breakpoints": true
     }
   ]
 }
