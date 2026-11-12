@@ -1,4 +1,5 @@
 # Cap Negret Reparto
+- [x] Corregir el tipo opcional del visor y verificar la firma en Recibí.
 - [x] Permitir corregir entregas y recogidas, reemplazar/eliminar fotos y adjuntar desde galería.
 - [x] Ocultar la carga completada y registrar tiempos automáticos por parada con gráfica de colores compartida.
 - [x] Verificar correcciones y fotos con sesión de administrador, gráfica con tiempos existentes y pruebas de inicio automático.

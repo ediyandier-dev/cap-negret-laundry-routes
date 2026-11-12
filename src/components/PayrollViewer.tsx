@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import type { ReceiptPosition } from '@/lib/receipt-position';
 import { supabase } from '@/integrations/supabase/client';
 
-export function PayrollViewer({ document, compact = false, onPosition }: { document: DocNomina; compact?: boolean; onPosition?: (position: ReceiptPosition) => Promise<void> | void }) {
+export function PayrollViewer({ document, compact = false, onPosition }: { document: DocNomina; compact?: boolean; onPosition?: ((position: ReceiptPosition) => Promise<void> | void) | undefined }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
