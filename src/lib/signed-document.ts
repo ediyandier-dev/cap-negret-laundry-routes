@@ -1,13 +1,22 @@
 import { PDFDocument, StandardFonts } from 'pdf-lib';
+import type { ReceiptPosition } from './receipt-position';
 
 /** Preserve the original sheet and reserve extra space for the stored signature. */
-export async function signedDocument(bytes: ArrayBuffer | Uint8Array, filename: string, signature: string, signedAt: string | null): Promise<Uint8Array> {
+export async function signedDocument(bytes: ArrayBuffer | Uint8Array, filename: string, signature: string, signedAt: string | null, position?: ReceiptPosition | null): Promise<Uint8Array> {
   const extension = filename.split('.').pop()?.toLowerCase();
   const source = bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes;
   const isPdf = new TextDecoder().decode(source.subarray(0, 5)) === '%PDF-';
   let pdf: PDFDocument;
   if (isPdf) {
     const original = await PDFDocument.load(bytes);
+    if (position) {
+      const page = original.getPages()[position.pageIndex];
+      if (!page || position.x < 0 || position.y < 0 || position.x + position.width > page.getWidth() || position.y + position.height > page.getHeight()) throw new Error('La firma debe quedar dentro de la hoja');
+      const ink = await original.embedPng(signature);
+      const scale = Math.min(position.width / ink.width, position.height / ink.height);
+      page.drawImage(ink, { x: position.x, y: position.y, width: ink.width * scale, height: ink.height * scale });
+      return original.save();
+    }
     const last = original.getPages().at(-1);
     if (!last) throw new Error('El PDF no contiene hojas');
     const { width, height } = last.getSize();

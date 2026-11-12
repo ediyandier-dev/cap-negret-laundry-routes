@@ -1,5 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
+import { readReceiptPosition, receiptPosition } from './receipt-position';
 export type DocNomina = Database['public']['Tables']['documentos_nomina']['Row'];
 export const tipoDoc = (t: string) => (t === 'horas' ? 'Horas del mes' : 'Nómina');
 export const mesTexto = (mes: string) => new Date(mes + 'T12:00:00').toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
