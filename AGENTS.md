@@ -46,4 +46,4 @@ use the editor.
 - Compose signed payroll PDFs on opening from the private original and stored signature using pdf-lib, placing ink at the saved receipt rectangle or detected Recibí text, with an appended fallback when neither exists; this preserves originals and shares the same signed view between driver and admin.
 - Display payroll documents in the shared in-app viewer using authenticated downloads and PDF.js canvases; external blob navigation fails in mobile preview tabs.
 - Deliver prepared payroll files synchronously through the shared file-delivery helper, using native sharing on touch devices and attached download links elsewhere; this preserves mobile user activation.
-- Prepare route-report PDFs before enabling the shared ReportDownload control and deliver through the shared file-delivery helper; this keeps generation outside mobile user activation and reports failures visibly.
+- Prepare route-report PDFs before enabling ReportDownload; also open an in-app PDF.js view with a persistent download anchor and a separate share action, so installed mobile apps have a visible fallback when automatic delivery is blocked.
