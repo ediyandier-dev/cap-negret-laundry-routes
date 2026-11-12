@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginDestination } from '@/lib/driver-access';
 import { emailDeCodigo } from '@/lib/codigo';
+import logo from '@/assets/cap-negret-logo.png.asset.json';
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -62,7 +63,7 @@ function AuthPage() {
   return (
     <div className="flex min-h-screen flex-col bg-header px-6 py-10 text-header-foreground">
       <div className="mx-auto mt-8 flex w-full max-w-sm flex-col items-center text-center">
-        <img src="/icon-512.png" width={112} height={112} alt="Vehículo rojo y blanco de Cap Negret Reparto" className="rounded-lg" />
+        <img src={logo.url} width={112} height={112} alt="Cap Negret Lavanderías" className="rounded-lg" />
         <h1 className="mt-5 text-3xl font-black">Cap Negret Reparto</h1>
         <p className="mt-1 opacity-80">{apartado === "chofer" ? "Acceso de chófer" : "Acceso de administración"}</p>
         <div className="mt-4 grid w-full grid-cols-2 gap-2"><Button type="button" variant={apartado === "chofer" ? "default" : "header"} className="h-12" onClick={() => setApartado("chofer")}>Chófer</Button><Button type="button" variant={apartado === "admin" ? "default" : "header"} className="h-12" onClick={() => setApartado("admin")}>Administrador</Button></div>

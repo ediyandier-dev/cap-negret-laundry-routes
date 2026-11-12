@@ -9,6 +9,7 @@ import { miPerfil, type Usuario } from '@/lib/cap';
 import { RouteNotifications } from './RouteNotifications';
 import { toast } from 'sonner';
 import { isDriverSection } from '@/lib/driver-access';
+import logo from '@/assets/cap-negret-logo.png.asset.json';
 export function CapShell({ children, title }: { children: ReactNode; title: string }) {
   const [user, setUser] = useState<Usuario | null>(null);
   const navigate = useNavigate(); const queryClient = useQueryClient();
