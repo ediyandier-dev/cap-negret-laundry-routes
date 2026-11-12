@@ -97,6 +97,57 @@ export type Database = {
         }
         Relationships: []
       }
+      documentos_nomina: {
+        Row: {
+          archivo: string
+          chofer_id: string
+          created_at: string
+          firma: string | null
+          firmado_at: string | null
+          id: string
+          mes: string
+          nombre_archivo: string
+          tipo: string
+        }
+        Insert: {
+          archivo: string
+          chofer_id: string
+          created_at?: string
+          firma?: string | null
+          firmado_at?: string | null
+          id?: string
+          mes: string
+          nombre_archivo?: string
+          tipo?: string
+        }
+        Update: {
+          archivo?: string
+          chofer_id?: string
+          created_at?: string
+          firma?: string | null
+          firmado_at?: string | null
+          id?: string
+          mes?: string
+          nombre_archivo?: string
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "documentos_nomina_chofer_id_fkey"
+            columns: ["chofer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "documentos_nomina_chofer_id_fkey"
+            columns: ["chofer_id"]
+            isOneToOne: false
+            referencedRelation: "usuarios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fotos: {
         Row: {
           fecha_hora: string
