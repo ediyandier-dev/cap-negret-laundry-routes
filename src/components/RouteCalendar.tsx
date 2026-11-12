@@ -27,11 +27,11 @@ export function RouteCalendar({ routes, fecha, onSelect, now }: { routes: Ruta[]
   const next = routes.filter(r => r.fecha >= today && r.estado !== 'terminada').sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
   return <section aria-label="Calendario de rutas" className="mb-5 border-b border-border pb-4">
     <div className="flex min-h-9 items-center justify-between"><h2 className="text-lg font-bold">Calendario de rutas</h2>{fecha && <Button variant="ghost" size="sm" onClick={() => onSelect('')}>Todas las fechas</Button>}</div>
-    <Calendar mode="single" locale={es} selected={selected} defaultMonth={new Date(`${today}T12:00:00`)} onSelect={date => onSelect(date ? dateKey(date) : '')} className="mx-auto w-full max-w-sm px-0" classNames={{ month: 'flex w-full flex-col gap-2' }} components={{
+    <Calendar mode="single" locale={es} selected={selected} defaultMonth={new Date(`${today}T12:00:00`)} onSelect={date => onSelect(date ? dateKey(date) : '')} className="mx-auto w-full max-w-sm px-0" classNames={{ month: 'flex w-full flex-col gap-2', day: 'relative h-9 w-full p-0 text-center', week: 'mt-1 flex w-full' }} components={{
       DayButton: props => {
         const key = dateKey(props.day.date);
         const scheduled = routes.filter(r => r.fecha === key && r.estado !== 'terminada');
-        return <CalendarDayButton {...props} className="h-11 gap-0.5" aria-label={`${props.day.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}, ${scheduled.length} rutas${scheduled.length ? key >= today ? ', próxima ruta' : '' : ''}`}>
+        return <CalendarDayButton {...props} className="h-9 aspect-auto gap-0.5" aria-label={`${props.day.date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}, ${scheduled.length} rutas${scheduled.length ? key >= today ? ', próxima ruta' : '' : ''}`}>
           {props.day.date.getDate()}
           <span className="flex h-4 items-center gap-0.5">{scheduled.length > 0 && <><RouteAvailability fecha={key} now={now} /><span>{scheduled.length > 1 ? scheduled.length : ''}</span></>}</span>
         </CalendarDayButton>;
