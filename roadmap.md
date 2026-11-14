@@ -1,5 +1,9 @@
 # Cap Negret Reparto
-- [ ] Renovar únicamente el aspecto visual, inspirado en Spoke, y comprobar las pantallas en móvil y ordenador sin alterar el sistema.
+- [ ] Actualizar el diseño a rojo y blanco, con texto mínimo de 16 px y sin perder datos.
+- [ ] Unificar datos, recogida, nota y fotos del cliente; conservar SC/SS de la hoja y añadir llamada/mapa.
+- [ ] Comprobar guardado local y sincronización automática sin conexión.
+- [ ] Añadir resumen compartido con PDF y envío al acabar los clientes.
+- [ ] Añadir reordenación antes de envío y detalle desplegable de seguimiento del administrador.
 - [x] Añadir calendario compartido y volantes de disponibilidad desde las 03:00 (Madrid); selección de fecha y cambio rojo/verde verificados con sesión real, móvil y ordenador.
 - [x] Añadir vista del informe y Guardar PDF independiente; descarga verificada en móvil simulado (app instalada del usuario no disponible).
 - [x] Corregir descarga del informe del administrador y verificar el PDF con una ruta real.
