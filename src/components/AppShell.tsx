@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { CalendarDays, History, Users, Wifi, WifiOff, RefreshCw } from "lucide-react";
+import { Button } from "./ui/button";
 import { getQueue, flush } from "@/lib/offline";
 
 export function useSyncStatus() {
@@ -34,9 +35,9 @@ export function SyncBadge() {
     );
   if (pend)
     return (
-      <button onClick={() => flush()} className="inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
+      <Button variant="header" onClick={() => flush()} className="inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
         <RefreshCw className="h-4 w-4 animate-spin" /> Sincronizando {pend}
-      </button>
+      </Button>
     );
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-header-foreground/10 px-3 py-1 text-sm font-bold">
