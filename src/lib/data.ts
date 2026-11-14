@@ -13,6 +13,8 @@ export type Cliente = {
   notas: string | null;
   orden: number;
   activo: boolean;
+  telefono?: string;
+  direccion?: string;
 };
 
 export type Reparto = {

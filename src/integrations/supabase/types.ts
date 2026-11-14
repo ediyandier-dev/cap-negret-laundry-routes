@@ -48,6 +48,7 @@ export type Database = {
           activo: boolean
           codigo_acceso: string | null
           created_at: string
+          direccion: string
           hora_apertura: string | null
           hora_recogida: string | null
           id: string
@@ -57,6 +58,7 @@ export type Database = {
           orden_entrega: number | null
           pago_contado: boolean
           papel: boolean
+          telefono: string
           tiene_llaves: boolean
           user_id: string
           zona: string
@@ -65,6 +67,7 @@ export type Database = {
           activo?: boolean
           codigo_acceso?: string | null
           created_at?: string
+          direccion?: string
           hora_apertura?: string | null
           hora_recogida?: string | null
           id?: string
@@ -74,6 +77,7 @@ export type Database = {
           orden_entrega?: number | null
           pago_contado?: boolean
           papel?: boolean
+          telefono?: string
           tiene_llaves?: boolean
           user_id?: string
           zona?: string
@@ -82,6 +86,7 @@ export type Database = {
           activo?: boolean
           codigo_acceso?: string | null
           created_at?: string
+          direccion?: string
           hora_apertura?: string | null
           hora_recogida?: string | null
           id?: string
@@ -91,6 +96,7 @@ export type Database = {
           orden_entrega?: number | null
           pago_contado?: boolean
           papel?: boolean
+          telefono?: string
           tiene_llaves?: boolean
           user_id?: string
           zona?: string
@@ -233,6 +239,7 @@ export type Database = {
           cliente_nombre: string
           codigo_acceso: string | null
           completada: boolean
+          direccion: string
           entran_carros: number
           entran_carros_n: number
           entran_sacas: number
@@ -255,6 +262,7 @@ export type Database = {
           salen_carros_n: number
           salen_sacas: number
           salen_sacas_n: number
+          telefono: string
           tiene_llaves: boolean
           zona: string
         }
@@ -264,6 +272,7 @@ export type Database = {
           cliente_nombre?: string
           codigo_acceso?: string | null
           completada?: boolean
+          direccion?: string
           entran_carros?: number
           entran_carros_n?: number
           entran_sacas?: number
@@ -286,6 +295,7 @@ export type Database = {
           salen_carros_n?: number
           salen_sacas?: number
           salen_sacas_n?: number
+          telefono?: string
           tiene_llaves?: boolean
           zona?: string
         }
@@ -295,6 +305,7 @@ export type Database = {
           cliente_nombre?: string
           codigo_acceso?: string | null
           completada?: boolean
+          direccion?: string
           entran_carros?: number
           entran_carros_n?: number
           entran_sacas?: number
@@ -317,6 +328,7 @@ export type Database = {
           salen_carros_n?: number
           salen_sacas?: number
           salen_sacas_n?: number
+          telefono?: string
           tiene_llaves?: boolean
           zona?: string
         }
@@ -553,6 +565,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      reordenar_paradas_ruta: {
+        Args: { _ids: string[]; _ruta: string }
+        Returns: undefined
       }
     }
     Enums: {

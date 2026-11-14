@@ -49,3 +49,7 @@ use the editor.
 - Display payroll documents in the shared in-app viewer using authenticated downloads and PDF.js canvases; external blob navigation fails in mobile preview tabs.
 - Deliver prepared payroll files synchronously through the shared file-delivery helper, using native sharing on touch devices and attached download links elsewhere; this preserves mobile user activation.
 - Prepare route-report PDFs before enabling ReportDownload; also open an in-app PDF.js view with a persistent download anchor and a separate share action, so installed mobile apps have a visible fallback when automatic delivery is blocked.
+
+- Store optional client contact fields on clients and snapshot them onto new stops; old stops fall back to the registered contact without overwriting historic route data.
+- Keep the driver collection form's patch limited to R, CE, SE and note; outgoing SC/SS are prepared by admin and database-protected.
+- Share route report mapping between admin and driver, and reorder draft stop IDs through an admin-checked transactional RPC.
