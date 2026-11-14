@@ -3,8 +3,8 @@
   "short_name": "Reparto",
   "start_url": "/entrada",
   "display": "standalone",
-  "background_color": "#f5f7fa",
-  "theme_color": "#9B2335",
+  "background_color": "#ffffff",
+  "theme_color": "#D71920",
   "lang": "es",
   "icons": [
     { "src": "/cap-negret-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

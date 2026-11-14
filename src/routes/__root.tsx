@@ -73,7 +73,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Cap Negret Reparto" },
       { name: "description", content: "Gestión de la ruta diaria del repartidor de lavandería." },
-      { name: "theme-color", content: "#9B2335" },
+      { name: "theme-color", content: "#D71920" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { property: "og:title", content: "Cap Negret Reparto" },
       { property: "og:description", content: "Gestión de la ruta diaria del repartidor de lavandería." },
