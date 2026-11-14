@@ -566,6 +566,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      reordenar_paradas_ruta: {
+        Args: { _ids: string[]; _ruta: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "chofer"
