@@ -1,4 +1,5 @@
 # Cap Negret Reparto
+- [ ] Activar cobros: pendiente de autorización del usuario; confirmación omitida, no activar proveedor ni crear productos o precios.
 - [ ] Actualizar el diseño a rojo y blanco, con texto mínimo de 16 px y sin perder datos.
 - [ ] Unificar datos, recogida, nota y fotos del cliente; conservar SC/SS de la hoja y añadir llamada/mapa.
 - [ ] Comprobar guardado local y sincronización automática sin conexión.
