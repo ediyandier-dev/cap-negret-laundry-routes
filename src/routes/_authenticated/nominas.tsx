@@ -15,7 +15,7 @@ const usersQuery = queryOptions({ queryKey: ['cuentas'], queryFn: usuarios });
 export const Route = createFileRoute('/_authenticated/nominas')({ head: () => metadata('Nóminas y horas', 'Envía nóminas y horas del mes a los chóferes para firmar.'), loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(docsQuery), context.queryClient.ensureQueryData(usersQuery)]), component: NominasAdmin });
 function NominasAdmin() {
   const { data: docs, refetch } = useSuspenseQuery(docsQuery); const { data: users } = useSuspenseQuery(usersQuery);
-  const chofs = users.filter((u) => u.rol === 'chofer');
+  const chofs = users;
   const [chofer, setChofer] = useState(''); const [mes, setMes] = useState(new Date().toISOString().slice(0, 7)); const [tipo, setTipo] = useState<'nomina' | 'horas'>('nomina'); const [file, setFile] = useState<File | null>(null); const [busy, setBusy] = useState(false); const [filtro, setFiltro] = useState('');
   const nombre = (id: string) => users.find((u) => u.id === id)?.nombre.trim() || 'Sin nombre';
   const subir = async () => {

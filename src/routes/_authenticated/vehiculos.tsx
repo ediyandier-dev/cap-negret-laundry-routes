@@ -15,7 +15,7 @@ export const Route = createFileRoute('/_authenticated/vehiculos')({ head: () => 
 function VehiculosPage() {
   const { data: list, refetch } = useSuspenseQuery(vq); const { data: people } = useSuspenseQuery(uq);
   const [edit, setEdit] = useState<Edit | null>(null); const [busy, setBusy] = useState(false);
-  const drivers = people.filter((u) => u.rol === 'chofer');
+  const drivers = people;
   const name = (id: string | null) => people.find((u) => u.id === id)?.nombre.trim() || 'Sin chófer habitual';
   async function save(e: React.FormEvent) {
     e.preventDefault(); if (!edit) return; setBusy(true);
