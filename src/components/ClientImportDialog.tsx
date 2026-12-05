@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { useServerFn } from '@tanstack/react-start';
 import { Camera, Paperclip, LoaderCircle, Trash2, Save } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -16,7 +15,7 @@ function dataUrl(file: File): Promise<string> {
   });
 }
 export function ClientImportDialog({ close, onSave, registered }: { close: () => void; onSave: (rows: Cliente[]) => void; registered: Cliente[] }) {
-  const extract = useServerFn(extractClients);
+  const extract = extractClients;
   const cameraInput = useRef<HTMLInputElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [rows, setRows] = useState<ImportedClient[]>([]);

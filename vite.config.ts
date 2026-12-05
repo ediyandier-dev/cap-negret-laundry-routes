@@ -1,33 +1,32 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
-//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
-//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
-// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
-// hosting already compresses at the edge.
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import tsconfigPaths from "vite-tsconfig-paths";
+import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+// BASE_PATH lo pone el workflow de GitHub Pages (/<nombre-del-repo>/). En local es "/".
+const base = process.env['BASE_PATH'] ?? "/";
+
 export default defineConfig({
-  vite: {
-    plugins: [VitePWA({
+  base,
+  plugins: [
+    tanstackRouter({ target: "react", autoCodeSplitting: true }),
+    react(),
+    tailwindcss(),
+    tsconfigPaths(),
+    VitePWA({
       strategies: "generateSW", filename: "sw.js", registerType: "autoUpdate", injectRegister: null,
       devOptions: { enabled: false }, manifest: false,
       workbox: {
         globPatterns: ["**/*.{js,css,png,webmanifest}"],
         navigateFallback: null,
         runtimeCaching: [
-          { urlPattern: ({ request, url }) => request.mode === "navigate" && !url.pathname.startsWith("/~oauth"), handler: "NetworkFirst", options: { cacheName: "reparto-pages", networkTimeoutSeconds: 4, expiration: { maxEntries: 30 } } },
+          { urlPattern: ({ request }) => request.mode === "navigate", handler: "NetworkFirst", options: { cacheName: "reparto-pages", networkTimeoutSeconds: 4, expiration: { maxEntries: 30 } } },
           { urlPattern: ({ url }) => url.origin === self.location.origin && /\/assets\/.*-[\w-]+\.(js|css|png)$/.test(url.pathname), handler: "CacheFirst", options: { cacheName: "reparto-assets", expiration: { maxEntries: 150 } } },
         ],
       },
-    })],
-  },
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
+    }),
+  ],
+  resolve: { dedupe: ["react", "react-dom", "@tanstack/react-router", "@tanstack/react-query"] },
 });

@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginDestination } from '@/lib/driver-access';
 import { emailDeCodigo } from '@/lib/codigo';
-import logo from '@/assets/cap-negret-logo.png.asset.json';
+import logoUrl from '@/assets/cap-negret-logo.png';
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -47,7 +47,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: window.location.origin },
+          options: { emailRedirectTo: window.location.origin + import.meta.env.BASE_URL },
         });
         if (error) throw error;
         toast.success("Cuenta creada. Revisa tu email para confirmarla.");
@@ -63,7 +63,7 @@ function AuthPage() {
   return (
     <div className="cap-auth flex min-h-screen flex-col bg-background px-6 py-6 text-foreground">
       <div className="mx-auto mt-4 flex w-full max-w-sm flex-col items-center text-center">
-        <img src={logo.url} width={112} height={112} alt="Cap Negret Lavanderías" className="rounded-lg" />
+        <img src={logoUrl} width={112} height={112} alt="Cap Negret Lavanderías" className="rounded-lg" />
         <h1 className="mt-5 text-3xl font-black">Cap Negret Reparto</h1>
         <p className="mt-2 text-muted-foreground">{apartado === "chofer" ? "Acceso de chófer" : "Acceso de administración"}</p>
         <div className="mt-6 grid w-full grid-cols-2 gap-1 rounded-lg bg-muted p-1"><Button type="button" variant={apartado === "chofer" ? "default" : "ghost"} className="h-12" onClick={() => setApartado("chofer")}>Chófer</Button><Button type="button" variant={apartado === "admin" ? "default" : "ghost"} className="h-12" onClick={() => setApartado("admin")}>Administrador</Button></div>

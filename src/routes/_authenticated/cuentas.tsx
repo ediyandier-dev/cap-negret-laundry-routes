@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
 import { Plus, Pencil, Trash2, X } from 'lucide-react';
 import { CapShell } from '@/components/CapShell';
@@ -15,7 +14,7 @@ const accountQuery = queryOptions({ queryKey: ['cuentas'], queryFn: usuarios });
 export const Route = createFileRoute('/_authenticated/cuentas')({ validateSearch: (s: Record<string,unknown>): { nuevo?: boolean } => s['nuevo'] ? { nuevo: true } : {}, head: () => metadata('Cuentas','Personas y permisos de Cap Negret Reparto.'), loader: ({ context }) => context.queryClient.ensureQueryData(accountQuery), component: CuentasPage });
 function CuentasPage() {
   const { data: accounts, refetch } = useSuspenseQuery(accountQuery);
-  const manage = useServerFn(gestionarCuenta);
+  const manage = gestionarCuenta;
   const { nuevo } = Route.useSearch();
   const [edit, setEdit] = useState<(Usuario & { password: string; conCodigo?: boolean }) | null>(nuevo ? { id: '', nombre: '', email: '', rol: 'chofer', password: '', conCodigo: true } : null);
   const [codigo, setCodigo] = useState<{ nombre: string; codigo: string } | null>(null);

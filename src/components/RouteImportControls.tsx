@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useServerFn } from '@tanstack/react-start';
 import { Camera, Paperclip, ClipboardPaste, LoaderCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from './ui/button';
@@ -15,7 +14,7 @@ function dataUrl(file: File): Promise<string> {
   });
 }
 export function RouteImportControls({ onRows }: { onRows: (rows: FilaRuta[]) => void }) {
-  const extract = useServerFn(extractRoute);
+  const extract = extractRoute;
   const [busy, setBusy] = useState(false); const [text, setText] = useState(''); const [error, setError] = useState('');
   function preview(content: string) {
     try { onRows(parseRutaCsv(content)); setError(''); toast.success('CSV cargado para revisión'); }
