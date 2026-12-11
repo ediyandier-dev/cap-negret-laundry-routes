@@ -21,13 +21,14 @@ export const Route = createFileRoute("/auth")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
+  validateSearch: (s: Record<string, unknown>): { como?: "admin" | "chofer" } => (s["como"] === "admin" || s["como"] === "chofer" ? { como: s["como"] } : {}),
   component: AuthPage,
 });
 
 function AuthPage() {
   const navigate = useNavigate();
   const [modo, setModo] = useState<"entrar" | "registro">("entrar");
-  const [apartado, setApartado] = useState<"chofer" | "admin">("chofer");
+  const [apartado, setApartado] = useState<"chofer" | "admin">(Route.useSearch().como ?? "chofer");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
