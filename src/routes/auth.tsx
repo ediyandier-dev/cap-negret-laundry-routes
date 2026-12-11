@@ -82,9 +82,7 @@ function AuthPage() {
           {loading ? "Un momento…" : modo === "entrar" ? "Entrar" : "Crear cuenta"}
         </Button>
         {modo === "entrar" && <Button variant="link" type="button" className="w-full py-2 font-bold" onClick={() => setConCodigo(!conCodigo)}>{conCodigo ? "Entrar con email y contraseña" : "Entrar con código"}</Button>}
-        <Button variant="link" type="button" className="w-full py-2 font-bold" onClick={() => setModo(modo === "entrar" ? "registro" : "entrar")}>
-          {modo === "entrar" ? "¿No tienes cuenta? Regístrate" : "Ya tengo cuenta"}
-        </Button>
+        <p className="text-center text-sm text-muted-foreground">Las cuentas las crea el administrador en Cuentas.</p>
       </form>
     </div>
   );
