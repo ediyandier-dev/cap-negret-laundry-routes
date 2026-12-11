@@ -1,7 +1,7 @@
 name: Publicar en GitHub Pages
 on:
   push:
-    branches: [github-pages]
+    branches: [main, github-pages]
   workflow_dispatch:
 permissions:
   contents: read
